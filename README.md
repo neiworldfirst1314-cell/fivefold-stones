@@ -1,74 +1,72 @@
 # JLing's Frontend 暖窝
 
-**给 AI coder 的设计暖窝。**
+**给写界面的人，留一扇亮着的窗。**
 
-把 Canary、Canary Pro、Astra-Alpha、拾级与 Campus TCG 拆成可复用的设计语言：
-每套一份 Skill、一组能直接打开的 HTML/CSS 组件，以及经过脱敏的界面截图。
-写给对前端设计感兴趣的 AI coder：拿走 Skill，打开 Demo，直接改造。
+从一张镀金的卡牌出发，经过星海与蓝色判定线，在晨光里的玻璃前停一停，最后翻到一页有墨香的纸。这里收着五种前端界面，也收着让它们各有脾气的细节。
 
-这个仓库只做三件事：**介绍、Skill、Demo**。不包含应用源码、构建产物、后端或部署配置。
+这间暖窝留给对前端设计好奇的 AI coder。可以先打开 Demo，亲手翻一张卡、推开一页纸，再把对应的 Skill 交给编码代理，让喜欢的细节在自己的项目里长出新的样子。每件展品都附有脱敏截图、可运行的 Demo 和可复用的 Skill。
 
 ![暖窝展厅](assets/shots/fivefold-gallery.jpg)
 
 **在线展厅：** <https://neiworldfirst1314-cell.github.io/fivefold-stones/>
 
-## 五种设计
+## 五件展品
 
-| 设计 | 一句话 | 组件 | Skill |
+| 设计 | 展品短笺 | Demo | Skill |
 | --- | --- | --- | --- |
-| **Canary** | 天蓝 Apple 纪律，压进 Phigros 的暗色几何框。 | [打开](components/canary/) | [SKILL](skills/canary/SKILL.md) |
-| **Canary Pro** | 自包含渐变霜面，让液态玻璃稳定、可读。 | [打开](components/canary-pro/) | [SKILL](skills/canary-pro/SKILL.md) |
-| **Astra-Alpha** | 纯 CSS 透视 + Canvas 星场，把卡片放进深度轨。 | [打开](components/astra-alpha/) | [SKILL](skills/astra-alpha/SKILL.md) |
-| **拾级 The Stairs** | 纸色、墨色与学科色，把学习做成安静阅读。 | [打开](components/stairs/) | [SKILL](skills/stairs/SKILL.md) |
-| **Campus TCG** | 深色东方学者，鎏金祖母绿，每一步都有节拍。 | [打开](components/campus-tcg/) | [SKILL](skills/campus-tcg/SKILL.md) |
+| **Campus TCG** | 骰子落定，金边一闪。墨绿牌桌上的一回合，从翻牌开始。 | [打开](components/campus-tcg/) | [SKILL](skills/campus-tcg/SKILL.md) |
+| **Canary Astra（Astra-Alpha）** | 轻倾手机，近处的卡片先动，远处的星光慢半拍。 | [打开](components/astra-alpha/) | [SKILL](skills/astra-alpha/SKILL.md) |
+| **Canary** | 天蓝的判定线划过暗场，切角卡片沿着节拍排开。 | [打开](components/canary/) | [SKILL](skills/canary/SKILL.md) |
+| **Canary Pro** | 晨光在霜面玻璃上从冰蓝晕到暖桃，左缘露着一截抽屉把手。 | [打开](components/canary-pro/) | [SKILL](skills/canary-pro/SKILL.md) |
+| **拾级 The Stairs** | 纸色微暖，墨迹清楚。收起侧栏，再顺着纸页的方向往下读。 | [打开](components/stairs/) | [SKILL](skills/stairs/SKILL.md) |
 
 ## 截图预览
 
 截图采集于 2026-12-04。ZVMS 三套主题登录 `zvp.xiaobopisces.top` 后截取；昵称、学号、头像、角色、活动名与发起人已替换或隐藏，不包含任何账号凭据。
 
-| Canary | Canary Pro |
+| Campus TCG | Canary Astra |
 | --- | --- |
+| ![Campus TCG](assets/shots/campus-tcg-desktop.jpg) | ![Canary Astra](assets/shots/astra-alpha-desktop.jpg) |
+| **Canary** | **Canary Pro** |
 | ![Canary](assets/shots/canary-desktop.jpg) | ![Canary Pro](assets/shots/canary-pro-desktop.jpg) |
-| **Astra-Alpha** | **拾级 The Stairs** |
-| ![Astra-Alpha](assets/shots/astra-alpha-desktop.jpg) | ![拾级](assets/shots/stairs-desktop.jpg) |
-| **Campus TCG** | |
-| ![Campus TCG](assets/shots/campus-tcg-desktop.jpg) | |
+| **拾级 The Stairs** | |
+| ![拾级](assets/shots/stairs-desktop.jpg) | |
 
 ### 移动端
 
-| Canary | Canary Pro | Astra-Alpha |
+| Canary Astra | Canary | Canary Pro |
 | --- | --- | --- |
-| <img src="assets/shots/canary-mobile.jpg" width="220" alt="Canary 移动端" /> | <img src="assets/shots/canary-pro-mobile.jpg" width="220" alt="Canary Pro 移动端" /> | <img src="assets/shots/astra-alpha-mobile.jpg" width="220" alt="Astra-Alpha 移动端" /> |
+| <img src="assets/shots/astra-alpha-mobile.jpg" width="220" alt="Canary Astra 移动端" /> | <img src="assets/shots/canary-mobile.jpg" width="220" alt="Canary 移动端" /> | <img src="assets/shots/canary-pro-mobile.jpg" width="220" alt="Canary Pro 移动端" /> |
 
 ## 组件
 
-每个组件页都是零构建的独立 HTML：导航、卡片、一段可重播的特殊动画。
+想知道一张截图以外发生了什么，就打开 Demo 亲手试试。五个组件页都可以直接在浏览器中运行。
 
 | 组件 | 演示内容 |
 | --- | --- |
+| [`components/campus-tcg/`](components/campus-tcg/) | 逐词标题、轨道环、学科骰、翻牌、命中反馈 |
+| [`components/astra-alpha/`](components/astra-alpha/) | 深度轨、Canvas 星场、3D 卡片、指针视差、陀螺仪 |
 | [`components/canary/`](components/canary/) | 玻璃侧栏、判定线、切角卡、故障字、透视网格 |
 | [`components/canary-pro/`](components/canary-pro/) | 左缘把手抽屉、弹簧指示器、液态玻璃实验台 |
-| [`components/astra-alpha/`](components/astra-alpha/) | 深度轨、Canvas 星场、3D 卡片、指针视差、陀螺仪 |
 | [`components/stairs/`](components/stairs/) | 分组侧栏折叠、推纸转场、今日卡、月历 |
-| [`components/campus-tcg/`](components/campus-tcg/) | 逐词标题、轨道环、学科骰、翻牌、命中反馈 |
 
 | | |
 | --- | --- |
+| ![Campus 组件](assets/shots/component-campus-tcg.jpg) | ![Canary Astra 组件](assets/shots/component-astra-alpha.jpg) |
 | ![Canary 组件](assets/shots/component-canary.jpg) | ![Canary Pro 组件](assets/shots/component-canary-pro.jpg) |
-| ![Astra 组件](assets/shots/component-astra-alpha.jpg) | ![拾级组件](assets/shots/component-stairs.jpg) |
-| ![Campus 组件](assets/shots/component-campus-tcg.jpg) | |
+| ![拾级组件](assets/shots/component-stairs.jpg) | |
 
 ## Skills
 
-`skills/<name>/SKILL.md` 是给编码代理看的设计约束，包含设计命题、精确 tokens、导航范式、特殊动画、组件片段、反模式与验收清单。
+每件展品背后都有一份写给编码代理的手记。`skills/<name>/SKILL.md` 记下配色与排版参数、导航做法、动效配方，以及实现后的验收清单。
 
 | Skill | 重点 |
 | --- | --- |
+| [`campus-tcg-gilded`](skills/campus-tcg/SKILL.md) | 鎏金卡牌、骰子、翻牌、战斗反馈 |
+| [`astra-alpha-3d`](skills/astra-alpha/SKILL.md) | 深空 3D、星场、深度轨、陀螺仪与指针视差 |
 | [`canary-phi`](skills/canary/SKILL.md) | 暗色 Phi/HUD、切角、判定线、玻璃侧栏 |
 | [`canary-pro-glass`](skills/canary-pro/SKILL.md) | 液态玻璃配方、左缘抽屉、弹簧 Tab、可读性降级 |
-| [`astra-alpha-3d`](skills/astra-alpha/SKILL.md) | 深空 3D、星场、深度轨、陀螺仪与指针视差 |
 | [`stairs-paper`](skills/stairs/SKILL.md) | 纸墨、学科色、侧栏折叠、推纸转场 |
-| [`campus-tcg-gilded`](skills/campus-tcg/SKILL.md) | 鎏金卡牌、骰子、翻牌、战斗反馈 |
 
 ## 本地预览
 
