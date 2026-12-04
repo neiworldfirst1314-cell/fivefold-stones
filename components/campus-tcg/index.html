@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="../../favicon.svg" />
+  <meta name="theme-color" content="#07080d" />
+  <title>Campus TCG · 鎏金卡牌组件</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="weave" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="../../"><span class="brand-seal" aria-hidden="true">学</span><span>校园卡牌对战<small>CAMPUS TCG</small></span></a>
+    <nav aria-label="主导航">
+      <a class="active" href="#landing" aria-current="page">介绍</a>
+      <a href="#demo">大厅</a>
+      <a href="#dice">匹配</a>
+      <a href="#card">阵容</a>
+      <a href="#demo">抽卡</a>
+      <a href="#about">资料</a>
+    </nav>
+    <span class="coins" aria-label="金币">120</span>
+    <a class="back" href="../../">← 暖窝</a>
+  </header>
+
+  <main>
+    <section class="landing" id="landing">
+      <div class="landing-orbit" aria-hidden="true">
+        <span class="orbit-ring r1"></span>
+        <span class="orbit-ring r2"></span>
+        <span class="orbit-ring r3"></span>
+        <span class="landing-core"></span>
+      </div>
+
+      <div class="landing-inner">
+        <span class="kicker">TACTICAL CARD DUEL <span>/</span> COMPONENT 05</span>
+        <h1 class="landing-title" aria-label="校园卡牌对战">
+          <span class="word" style="--i:0">校园</span><span class="word" style="--i:1">卡牌</span><span class="word accent" style="--i:2">对战</span>
+        </h1>
+        <p class="landing-sub">语数英物化生技体，八门学科的对决。<br />收集角色，打出连携，赢下对局。</p>
+        <div class="landing-cta">
+          <button class="primary" type="button" data-replay-words>重播入场</button>
+          <a class="button" href="#demo">查看演示</a>
+        </div>
+        <ul class="landing-runes" aria-label="八门学科">
+          <li class="subject-chi" style="--i:0">语文</li>
+          <li class="subject-mat" style="--i:1">数学</li>
+          <li class="subject-eng" style="--i:2">英语</li>
+          <li class="subject-phy" style="--i:3">物理</li>
+          <li class="subject-chem" style="--i:4">化学</li>
+          <li class="subject-bio" style="--i:5">生物</li>
+          <li class="subject-tech" style="--i:6">技术</li>
+          <li class="subject-pe" style="--i:7">体育</li>
+          <li class="subject-omni" style="--i:8">万能</li>
+        </ul>
+      </div>
+      <span class="scroll-cue" aria-hidden="true">SCROLL</span>
+    </section>
+
+    <section class="landing-strip">
+      <article class="feature"><span class="f-num">01 / DICE</span><h3>学科骰与反应</h3><p>每回合八枚学科骰，可整体重掷一次。用学科命中附着触发反应，改变整局走向。</p></article>
+      <article class="feature"><span class="f-num">02 / SQUAD</span><h3>三英连携</h3><p>三人阵容，普攻、战技、爆发三段成长。能量与召唤物叠加，找准爆发时机。</p></article>
+      <article class="feature"><span class="f-num">03 / LIVE</span><h3>实时对战</h3><p>服务器权威结算，WebSocket 实时同步。天梯匹配、房间约战，或先与人机练手。</p></article>
+    </section>
+
+    <section class="section" id="demo">
+      <header class="section-head">
+        <span class="sec-no">02</span>
+        <div><h2>演示台</h2><p>骰子、翻牌、命中反馈。每个动作至少给“字 + 抖 + 光”三级反馈。</p></div>
+        <span class="sec-code">FX / 03</span>
+      </header>
+
+      <div class="demo-grid">
+        <section class="panel dice-panel" id="dice">
+          <div class="panel-head"><div><span class="panel-kicker">ROLL / DICE</span><h2>学科骰</h2></div><button class="button button--small" type="button" data-roll>掷骰</button></div>
+          <div class="dice-row" id="dice-row" aria-live="polite"></div>
+          <p class="panel-note" id="dice-note">点击“掷骰”，八枚骰子同时滚动 600ms 后落定。</p>
+        </section>
+
+        <section class="panel card-panel" id="card">
+          <div class="panel-head"><div><span class="panel-kicker">REVEAL / CARD</span><h2>抽卡揭示</h2></div><button class="button button--small" type="button" data-flip>翻开</button></div>
+          <div class="reveal-wrap">
+            <button class="reveal-card" type="button" id="reveal-card" aria-label="翻开卡牌">
+              <span class="reveal-back" aria-hidden="true"><i>?</i></span>
+              <span class="reveal-body">
+                <span class="reveal-burst" aria-hidden="true"></span>
+                <span class="reveal-tag">NEW</span>
+                <span class="reveal-name">函数之灵</span>
+                <span class="reveal-subject">数学 / 稀有</span>
+              </span>
+            </button>
+          </div>
+          <p class="panel-note">2D face/back 交叉淡出，不做 3D 翻转；错峰 300ms + index²×25ms。</p>
+        </section>
+      </div>
+
+      <section class="panel hit-panel" id="hit">
+        <div class="panel-head"><div><span class="panel-kicker">IMPACT / FEEDBACK</span><h2>命中反馈</h2></div><button class="button button--small button--danger" type="button" data-hit>命中</button></div>
+        <div class="hit-stage" id="hit-stage">
+          <div class="hit-ring" aria-hidden="true"></div>
+          <div class="hit-target" aria-hidden="true"><span>−248</span></div>
+          <p>伤害浮字 1.7s：16% 时 scale 1.32，70% 仍可见，100% 上浮 60px 淡出；同时轻抖 + 冲击环。</p>
+        </div>
+      </section>
+    </section>
+
+    <section class="section about" id="about">
+      <header class="section-head">
+        <span class="sec-no">03</span>
+        <div><h2>设计说明</h2><p>深色东方学者 · 鎏金祖母绿。金是结构，绿是生命，学科色只做局部识别。</p></div>
+      </header>
+      <div class="about-grid">
+        <div class="about-copy">
+          <p>面板、按钮与导航都去掉圆角，改用八边切角；骰子是六边形，卡牌用 9px 切角。持续运动全屏只允许一个：轨道环转的时候，卡牌不浮。</p>
+          <p>反馈链固定为“音 → 字 → 抖 → 粒子”。本组件不加载音频，保留视觉三级：伤害数字、屏幕轻抖、冲击环与火花。</p>
+        </div>
+        <dl class="about-facts">
+          <div><dt>字体</dt><dd>宋体 display<br />系统 sans / mono</dd></div>
+          <div><dt>形状</dt><dd>切角面板<br />六边形骰</dd></div>
+          <div><dt>学科色</dt><dd>语 #e8698c<br />数 #5b8cff</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>COMPONENT / CAMPUS TCG</span>
+    <span>从 swormless-chickles · frontend 提炼</span>
+    <a href="../../skills/campus-tcg/SKILL.md">打开 Skill ↗</a>
+  </footer>
+
+  <script src="./demo.js"></script>
+</body>
+</html>

@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#08090a" />
+  <title>JLing's Frontend 暖窝</title>
+  <meta name="description" content="JLing's Frontend 暖窝：给 AI coder 的五种前端设计 Skill 与可运行 Demo。Canary、Canary Pro、Astra-Alpha、拾级、Campus TCG。" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2308090a'/%3E%3Cpath d='M16 5 27 12v10L16 27 5 22V12Z' fill='none' stroke='%23e8c56a' stroke-width='1.6'/%3E%3Cpath d='M16 11 21 14v5l-5 3-5-3v-5Z' fill='%23e8c56a'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/site.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <header class="top" id="top">
+    <a class="brand" href="#top" aria-label="JLing's Frontend 暖窝首页">
+      <span class="seal" aria-hidden="true">J</span>
+      <span class="brand-text">暖窝<small>JLING'S FRONTEND</small></span>
+    </a>
+    <nav class="top-nav" aria-label="页面导航">
+      <a href="#stones">五种</a>
+      <a href="#components">组件</a>
+      <a href="#skills">技能</a>
+      <a href="#about">关于</a>
+    </nav>
+    <a class="gh" href="https://github.com/neiworldfirst1314-cell/fivefold-stones" target="_blank" rel="noopener">GITHUB <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <p class="eyebrow reveal">JLING'S FRONTEND <span>/</span> SKILL + DEMO / 2026.12</p>
+        <h1 class="reveal">给 AI coder<br /><em>设计暖窝。</em></h1>
+        <p class="lede reveal">
+          五种前端设计语言，拆成可复用的 Skill 与零构建 Demo。
+          拿走 Skill，打开组件，直接改造。截图已脱敏。
+        </p>
+        <div class="hero-actions reveal">
+          <a class="btn btn-solid" href="#stones">看五种 <span aria-hidden="true">↓</span></a>
+          <a class="btn btn-line" href="#components">打开组件</a>
+        </div>
+        <dl class="hero-meta reveal">
+          <div><dt>设计语言</dt><dd>05</dd></div>
+          <div><dt>Skills</dt><dd>05</dd></div>
+          <div><dt>组件页</dt><dd>05</dd></div>
+          <div><dt>截图</dt><dd>14</dd></div>
+        </dl>
+      </div>
+
+      <div class="stone-stack reveal" aria-label="五种设计语言的色石">
+        <a class="stone stone-1" href="#canary"><b>01</b><span>Canary</span><small>PHI / CYAN</small></a>
+        <a class="stone stone-2" href="#canary-pro"><b>02</b><span>Canary Pro</span><small>GLASS / DAWN</small></a>
+        <a class="stone stone-3" href="#astra-alpha"><b>03</b><span>Astra-Alpha</span><small>VOID / BLUE</small></a>
+        <a class="stone stone-4" href="#stairs"><b>04</b><span>拾级</span><small>PAPER / OCHRE</small></a>
+        <a class="stone stone-5" href="#campus-tcg"><b>05</b><span>Campus TCG</span><small>GILDED / GREEN</small></a>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>CANARY</span><i>◆</i><span>CANARY PRO</span><i>◆</i><span>ASTRA-ALPHA</span><i>◆</i><span>拾级 THE STAIRS</span><i>◆</i><span>CAMPUS TCG</span><i>◆</i>
+        <span>CANARY</span><i>◆</i><span>CANARY PRO</span><i>◆</i><span>ASTRA-ALPHA</span><i>◆</i><span>拾级 THE STAIRS</span><i>◆</i><span>CAMPUS TCG</span><i>◆</i>
+      </div>
+    </div>
+
+    <section class="section" id="stones">
+      <header class="section-head">
+        <span class="sec-no">01</span>
+        <div>
+          <h2>五种石头</h2>
+          <p>不是五张皮，而是五种处理信息、空间与运动的方式。</p>
+        </div>
+      </header>
+
+      <div class="stone-grid">
+        <article class="design design-wide reveal" id="canary" style="--c:#49f4e2;--c2:#ff4e9b">
+          <a class="design-shot" href="assets/shots/canary-desktop.jpg" target="_blank" rel="noopener">
+            <img src="assets/shots/canary-desktop.jpg" alt="Canary 工作台截图" loading="lazy" />
+            <span class="shot-tag">登录入口 · 桌面</span>
+          </a>
+          <div class="design-body">
+            <span class="design-no">01</span>
+            <div>
+              <h3>Canary <em>经典 Phi 界面</em></h3>
+              <p class="thesis">天蓝 Apple 纪律，压进 Phigros 的暗色几何框。判定线、透视网格与切角卡片把业务界面变成一块 HUD。</p>
+              <p class="tags"><span>暗色</span><span>棱角</span><span>判定线</span><span>玻璃侧栏</span></p>
+            </div>
+            <div class="design-links">
+              <a href="components/canary/">组件 ↗</a>
+              <a href="skills/canary/SKILL.md">Skill ↗</a>
+              <a class="live" href="https://canary.xiaobopisces.top/" target="_blank" rel="noopener">实时 ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="design reveal" id="canary-pro" style="--c:#bcd9ff;--c2:#0071e3">
+          <a class="design-shot" href="assets/shots/canary-pro-desktop.jpg" target="_blank" rel="noopener">
+            <img src="assets/shots/canary-pro-desktop.jpg" alt="Canary Pro 工作台截图" loading="lazy" />
+            <span class="shot-tag">工作台空态 · 桌面</span>
+          </a>
+          <div class="design-body">
+            <span class="design-no">02</span>
+            <div>
+              <h3>Canary Pro <em>液态玻璃工作台</em></h3>
+              <p class="thesis">不靠真实 backdrop-filter，而用自包含的渐变霜面、三向内高光与左缘把手，做出稳定、可读的玻璃。</p>
+              <p class="tags"><span>晨光</span><span>玻璃</span><span>大字号</span><span>抽屉导航</span></p>
+            </div>
+            <div class="design-links">
+              <a href="components/canary-pro/">组件 ↗</a>
+              <a href="skills/canary-pro/SKILL.md">Skill ↗</a>
+              <a class="live" href="https://canary-pro.xiaobopisces.top/" target="_blank" rel="noopener">实时 ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="design reveal" id="astra-alpha" style="--c:#6db4ff;--c2:#6fd7c4">
+          <a class="design-shot" href="assets/shots/astra-alpha-desktop.jpg" target="_blank" rel="noopener">
+            <img src="assets/shots/astra-alpha-desktop.jpg" alt="Astra-Alpha 深空工作台截图" loading="lazy" />
+            <span class="shot-tag">深空入口 · 桌面</span>
+          </a>
+          <div class="design-body">
+            <span class="design-no">03</span>
+            <div>
+              <h3>Astra-Alpha <em>3D 星系工作台</em></h3>
+              <p class="thesis">纯 CSS 透视 + Canvas 星场，把卡片放进一条可驾驶的深度轨。深色是前提，HUD 只负责导航与缩放。</p>
+              <p class="tags"><span>深空</span><span>景深</span><span>星场</span><span>深度轨</span></p>
+            </div>
+            <div class="design-links">
+              <a href="components/astra-alpha/">组件 ↗</a>
+              <a href="skills/astra-alpha/SKILL.md">Skill ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="design design-wide reveal" id="stairs" style="--c:#c4553d;--c2:#2f5fd0">
+          <a class="design-shot" href="assets/shots/stairs-desktop.jpg" target="_blank" rel="noopener">
+            <img src="assets/shots/stairs-desktop.jpg" alt="拾级今日学习截图" loading="lazy" />
+            <span class="shot-tag">今日学习 · 桌面</span>
+          </a>
+          <div class="design-body">
+            <span class="design-no">04</span>
+            <div>
+              <h3>拾级 <em>纸与墨的学习助手</em></h3>
+              <p class="thesis">纸色、墨色与学科色构成一张会呼吸的纸。导航只做颜色与短竖条，页面像推纸一样横向换页。</p>
+              <p class="tags"><span>纸白</span><span>学科色</span><span>编辑排版</span><span>推纸转场</span></p>
+            </div>
+            <div class="design-links">
+              <a href="components/stairs/">组件 ↗</a>
+              <a href="skills/stairs/SKILL.md">Skill ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="design design-full reveal" id="campus-tcg" style="--c:#c9a227;--c2:#2f8f72">
+          <a class="design-shot" href="assets/shots/campus-tcg-desktop.jpg" target="_blank" rel="noopener">
+            <img src="assets/shots/campus-tcg-desktop.jpg" alt="Campus TCG 首页截图" loading="lazy" />
+            <span class="shot-tag">首页 · 桌面</span>
+          </a>
+          <div class="design-body">
+            <span class="design-no">05</span>
+            <div>
+              <h3>Campus TCG <em>校园卡牌对战</em></h3>
+              <p class="thesis">深色东方学者，鎏金与祖母绿。逐词入场的标题、轨道环、学科符文、骰子滚动与卡牌翻开，所有演出都为对局服务。</p>
+              <p class="tags"><span>米金</span><span>轨道</span><span>学科符文</span><span>骰子</span><span>卡牌</span></p>
+            </div>
+            <div class="design-links">
+              <a href="components/campus-tcg/">组件 ↗</a>
+              <a href="skills/campus-tcg/SKILL.md">Skill ↗</a>
+              <a href="https://neiworldfirst.top/" target="_blank" rel="noopener">线上 ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="components">
+      <header class="section-head">
+        <span class="sec-no">02</span>
+        <div>
+          <h2>组件</h2>
+          <p>每页一个可独立打开的 HTML 文件，含该风格的导航、卡片与一段可重播的特殊动画。</p>
+        </div>
+      </header>
+
+      <div class="component-list">
+        <a class="component-row reveal" href="components/canary/" style="--c:#49f4e2">
+          <span class="component-no">01</span>
+          <strong>Canary</strong>
+          <span class="component-desc">玻璃侧栏 · 判定线 · 切角卡 · 故障字</span>
+          <span class="component-arrow">↗</span>
+        </a>
+        <a class="component-row reveal" href="components/canary-pro/" style="--c:#bcd9ff">
+          <span class="component-no">02</span>
+          <strong>Canary Pro</strong>
+          <span class="component-desc">左缘把手 · 弹簧指示器 · 霜面面板 · 环境光</span>
+          <span class="component-arrow">↗</span>
+        </a>
+        <a class="component-row reveal" href="components/astra-alpha/" style="--c:#6db4ff">
+          <span class="component-no">03</span>
+          <strong>Astra-Alpha</strong>
+          <span class="component-desc">深度轨 · 星场 · 3D 卡片 · 指针视差</span>
+          <span class="component-arrow">↗</span>
+        </a>
+        <a class="component-row reveal" href="components/stairs/" style="--c:#c4553d">
+          <span class="component-no">04</span>
+          <strong>拾级</strong>
+          <span class="component-desc">分组侧栏 · 推纸转场 · 今日卡 · 纸纹</span>
+          <span class="component-arrow">↗</span>
+        </a>
+        <a class="component-row reveal" href="components/campus-tcg/" style="--c:#c9a227">
+          <span class="component-no">05</span>
+          <strong>Campus TCG</strong>
+          <span class="component-desc">逐词标题 · 轨道环 · 骰子 · 翻牌 · 粒子</span>
+          <span class="component-arrow">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <header class="section-head">
+        <span class="sec-no">03</span>
+        <div>
+          <h2>技能</h2>
+          <p>给编码代理看的设计约束：令牌、导航范式、动画配方、反模式与验收清单。</p>
+        </div>
+      </header>
+
+      <div class="skill-grid">
+        <a class="skill-card reveal" href="skills/canary/SKILL.md" style="--c:#49f4e2">
+          <span>SKILL / 01</span><h3>canary</h3><p>Phi HUD、切角、判定线与可降级的装饰动画。</p>
+        </a>
+        <a class="skill-card reveal" href="skills/canary-pro/SKILL.md" style="--c:#bcd9ff">
+          <span>SKILL / 02</span><h3>canary-pro</h3><p>液态玻璃、左缘抽屉、弹簧指示器与霜面材质。</p>
+        </a>
+        <a class="skill-card reveal" href="skills/astra-alpha/SKILL.md" style="--c:#6db4ff">
+          <span>SKILL / 03</span><h3>astra-alpha</h3><p>深空、CSS 3D 景深、星场画布与仪器 HUD。</p>
+        </a>
+        <a class="skill-card reveal" href="skills/stairs/SKILL.md" style="--c:#c4553d">
+          <span>SKILL / 04</span><h3>stairs</h3><p>纸墨、学科色、分组侧栏与推纸转场。</p>
+        </a>
+        <a class="skill-card reveal" href="skills/campus-tcg/SKILL.md" style="--c:#c9a227">
+          <span>SKILL / 05</span><h3>campus-tcg</h3><p>鎏金卡牌、逐词入场、骰子与战斗反馈。</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <header class="section-head">
+        <span class="sec-no">04</span>
+        <div>
+          <h2>关于</h2>
+          <p>五块石头，来自五个已经长成的界面。</p>
+        </div>
+      </header>
+      <div class="about-grid">
+        <div class="about-copy reveal">
+          <p>这不是一套“统一设计系统”。五套界面各自回答不同的问题：Canary 如何让业务像音游，Pro 如何让玻璃稳定可读，Astra 如何让卡片拥有空间，拾级如何让学习像阅读，Campus TCG 如何让网页拥有对局的手感。</p>
+          <p>仓库把它们的导航、材质、动效与 tokens 拆成可复用的 Skill 和零构建组件。组件只依赖 HTML / CSS / JS，不引入框架与 CDN；截图采集于 2026-12-04，账号信息已脱敏。</p>
+          <p class="about-note">实时预览：Canary 与 Canary Pro 可直接打开；Astra-Alpha、拾级与 Campus TCG 以组件页与截图呈现。仓库不包含后端或部署配置。</p>
+        </div>
+        <dl class="about-facts reveal">
+          <div><dt>来源</dt><dd>xiaobo2010/zvp5<br />xiaobo2010/hs-study<br />neiworldfirst1314-cell/swormless-chickles</dd></div>
+          <div><dt>形态</dt><dd>Skill × 5<br />Component × 5<br />Screenshot × 14</dd></div>
+          <div><dt>约束</dt><dd>零构建 · 零 CDN<br />静态优先 · 可降级</dd></div>
+          <div><dt>采集</dt><dd>2026-12-04<br />1440×900 / 390×844</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>暖窝 · JLING'S FRONTEND</span>
+    <span>五种界面，五个可复用的答案。</span>
+    <a href="https://github.com/neiworldfirst1314-cell/fivefold-stones" target="_blank" rel="noopener">GitHub ↗</a>
+  </footer>
+
+  <script src="assets/site.js"></script>
+</body>
+</html>

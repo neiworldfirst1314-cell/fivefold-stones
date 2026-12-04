@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="../../favicon.svg" />
+  <meta name="theme-color" content="#f3f6fa" />
+  <title>Canary Pro · 液态玻璃组件</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <span class="ambient__blob ambient__blob--a"></span>
+    <span class="ambient__blob ambient__blob--b"></span>
+    <span class="ambient__blob ambient__blob--c"></span>
+    <span class="ambient__grain"></span>
+  </div>
+
+  <button class="handle" type="button" aria-label="打开导航" aria-controls="drawer" aria-expanded="false" data-drawer-open>
+    <span class="handle__grip" aria-hidden="true"></span>
+    <span class="handle__label">菜单</span>
+  </button>
+
+  <div class="scrim" data-drawer-close hidden></div>
+
+  <aside class="drawer" id="drawer" aria-label="Canary Pro 导航" aria-hidden="true">
+    <div class="drawer__head">
+      <span class="drawer__brand">Canary <b>Pro</b></span>
+      <button class="drawer__close" type="button" aria-label="关闭导航" data-drawer-close>×</button>
+    </div>
+    <nav class="drawer__nav">
+      <span class="drawer__indicator" aria-hidden="true"></span>
+      <a href="#today" class="is-active" aria-current="page" data-drawer-link><span>01</span>今日工作台</a>
+      <a href="#tabs" data-drawer-link><span>02</span>数据视图</a>
+      <a href="#material" data-drawer-link><span>03</span>材质拆解</a>
+      <a href="#lab" data-drawer-link><span>04</span>玻璃实验台</a>
+      <a href="#about" data-drawer-link><span>05</span>设计说明</a>
+    </nav>
+    <div class="drawer__foot">
+      <span>ZVMS / v5-canary-pro</span>
+      <span>LIQUID GLASS · 2026</span>
+    </div>
+  </aside>
+
+  <main class="main">
+    <a class="back" href="../../">← 暖窝</a>
+
+    <section class="hero" id="today">
+      <p class="kicker enter" style="--i:0">ZVMS / CANARY PRO <span>·</span> COMPONENT 02</p>
+      <h1 class="enter" style="--i:1">让玻璃<br /><em>稳定地呼吸。</em></h1>
+      <p class="lede enter" style="--i:2">
+        不把可读性交给 backdrop-filter。用自包含的渐变霜面、三向内高光与一层很薄的噪点，
+        做出在平板与桌面上都不塌的液态玻璃。
+      </p>
+      <div class="actions enter" style="--i:3">
+        <button class="btn btn--brand" type="button" data-drawer-open>打开左缘导航</button>
+        <button class="btn" type="button" data-replay="enter">重播入场</button>
+      </div>
+
+      <div class="hero-grid">
+        <section class="glass panel clock-panel enter" style="--i:4" aria-label="今日概览">
+          <div class="clock" aria-hidden="true"><span>14:28</span><small>THU / 12.04</small></div>
+          <div>
+            <p class="panel-kicker">下午好，同学</p>
+            <h2>今天已完成 <b>2</b> 段义工。</h2>
+            <p class="panel-copy">下一段从 16:00 开始，地点在图书馆二层。</p>
+          </div>
+          <dl class="metrics">
+            <div><dt>本周时长</dt><dd>7.5<small>h</small></dd></div>
+            <div><dt>连续记录</dt><dd>12<small>d</small></dd></div>
+            <div><dt>完成率</dt><dd>86<small>%</small></dd></div>
+          </dl>
+        </section>
+
+        <aside class="glass side-panel enter" style="--i:5">
+          <span class="panel-kicker">MATERIAL / 01</span>
+          <div class="material-stack" aria-hidden="true">
+            <i></i><i></i><i></i>
+          </div>
+          <h3>四层，而不是一层 blur。</h3>
+          <p>grain → 径向白光 → 135° 多色渐变 → 三向 rim。按钮禁用 backdrop-filter，只保留渐变与阴影。</p>
+          <span class="chip">--frosted-bg</span>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="tabs">
+      <header class="section-head">
+        <span class="sec-no">02</span>
+        <div><h2>弹簧指示器</h2><p>全组共享一个指示器；宽度与位移都走 440ms spring，拖拽中降到 260ms。</p></div>
+      </header>
+
+      <div class="glass tab-card">
+        <div class="tabs" role="tablist" aria-label="数据范围">
+          <span class="tabs__indicator" aria-hidden="true"></span>
+          <button class="is-active" type="button" role="tab" aria-selected="true" data-tab="today">今日</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="week">本周</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="all">全部</button>
+        </div>
+
+        <div class="tab-panels">
+          <div class="tab-panel is-active" data-panel="today">
+            <span class="big-number">04<span>h</span>12<span>m</span></span>
+            <p>今天的两段义工已经记录。最长的一段在图书馆，持续 2 小时 30 分。</p>
+          </div>
+          <div class="tab-panel" data-panel="week">
+            <span class="big-number">7.5<span>h</span></span>
+            <p>本周共 4 段，周三为空。周末还有一场校园导览待确认。</p>
+          </div>
+          <div class="tab-panel" data-panel="all">
+            <span class="big-number">126<span>h</span></span>
+            <p>本学期累计 126 小时，超过毕业要求 26 小时。</p>
+          </div>
+        </div>
+
+        <div class="bars" aria-hidden="true">
+          <i style="--v:.32"></i><i style="--v:.54"></i><i style="--v:.2"></i><i style="--v:.78"></i><i style="--v:.62"></i><i style="--v:.9"></i><i style="--v:.44"></i>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="material">
+      <header class="section-head">
+        <span class="sec-no">03</span>
+        <div><h2>材质拆解</h2><p>玻璃感来自层，而不是模糊半径。面板可以 blur，按钮不行。</p></div>
+      </header>
+      <div class="swatch-grid">
+        <article class="glass swatch">
+          <span class="swatch__tag">GRAIN</span>
+          <div class="swatch__grain" aria-hidden="true"></div>
+          <h3>6% 噪点</h3>
+          <p>feTurbulence baseFrequency .9。让渐变不出现塑料般的色带。</p>
+        </article>
+        <article class="glass swatch">
+          <span class="swatch__tag">RIM</span>
+          <div class="swatch__rim" aria-hidden="true"></div>
+          <h3>三向内高光</h3>
+          <p>上缘、左缘、右下各一条极细白光，给面板厚度。</p>
+        </article>
+        <article class="glass swatch">
+          <span class="swatch__tag">COLOR</span>
+          <div class="swatch__color" aria-hidden="true"></div>
+          <h3>135° 晨光</h3>
+          <p>白、冰蓝、淡紫、暖桃四段渐变，透明但不是无色。</p>
+        </article>
+      </div>
+    </section>
+
+
+    <section class="section" id="lab">
+      <header class="section-head">
+        <span class="sec-no">04</span>
+        <div><h2>液态玻璃实验台</h2><p>把四层拆成可调变量。拖动滑块，观察玻璃在彩色背景上的可读性。</p></div>
+      </header>
+
+      <div class="glass lab" data-lab>
+        <div class="lab__stage">
+          <div class="lab__scene" aria-hidden="true">
+            <span class="lab__orb lab__orb--a"></span>
+            <span class="lab__orb lab__orb--b"></span>
+            <span class="lab__word">BEHIND<br />THE GLASS</span>
+            <span class="lab__rule"></span>
+          </div>
+          <div class="lab__sample" data-glass-sample>
+            <span class="swatch__tag">LIVE MATERIAL</span>
+            <h3>可读性先于透明度</h3>
+            <p>玻璃不是一层 blur。它是噪点、径向白光、多色渐变与三条 rim 的叠层。</p>
+            <div class="lab__readout">
+              <span>blur <b data-out="blur">18</b>px</span>
+              <span>tint <b data-out="tint">62</b>%</span>
+              <span>grain <b data-out="grain">6</b>%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lab__controls">
+          <label>背景模糊 <input type="range" min="0" max="24" value="18" data-tune="blur" /><output data-out="blur">18</output></label>
+          <label>霜面浓度 <input type="range" min="0" max="100" value="62" data-tune="tint" /><output data-out="tint">62</output></label>
+          <label>噪点强度 <input type="range" min="0" max="14" value="6" data-tune="grain" /><output data-out="grain">6</output></label>
+          <label>高光厚度 <input type="range" min="0" max="100" value="90" data-tune="rim" /><output data-out="rim">90</output></label>
+          <label class="lab__toggle"><input type="checkbox" data-tune="backdrop" /> 大面板启用 backdrop-filter</label>
+          <button class="btn" type="button" data-lab-reset>复位</button>
+        </div>
+
+        <pre class="lab__code"><code>/* 自包含霜面：不把可读性交给 backdrop-filter */
+--lab-bg:
+  var(--grain),
+  radial-gradient(120% 90% at 12% 0%, rgb(255 255 255 / .6), transparent 58%),
+  linear-gradient(135deg,
+    rgb(255 255 255 / .84), rgb(204 232 255 / .62) 32%,
+    rgb(224 222 255 / .54) 62%, rgb(255 240 228 / .6));
+
+.glass-panel { background: var(--lab-bg); border: 1px solid rgb(255 255 255 / .83); }
+.glass-panel::after { background: var(--grain); opacity: .06; }
+/* 只有大面板才允许 backdrop-filter；按钮、Tab、把手禁用。 */</code></pre>
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <header class="section-head">
+        <span class="sec-no">05</span>
+        <div><h2>设计说明</h2><p>Pro 的导航没有顶栏：一条左缘把手，拖出整张抽屉。</p></div>
+      </header>
+      <div class="about-copy">
+        <p>把手是 44px 宽的玻璃条，抽屉宽 <code>min(300px, 100vw - 48px)</code>。打开时遮罩压暗背景，焦点留在抽屉内；关闭后回到把手。选中态由同一个指示器在链接之间滑动，而不是给每个链接单独加背景。</p>
+        <p>这套组件只使用系统字体。真实项目里可以把 SF Pro Display / Text 换成本地字体，但不要为了玻璃感引入外部 CDN。</p>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span>COMPONENT / CANARY PRO</span>
+      <span>从 zvp5 · v5-canary-pro 提炼</span>
+      <a href="../../skills/canary-pro/SKILL.md">打开 Skill ↗</a>
+    </footer>
+  </main>
+
+  <script src="./demo.js"></script>
+</body>
+</html>

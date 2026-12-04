@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="../../favicon.svg" />
+  <meta name="theme-color" content="#05070d" />
+  <title>Astra-Alpha · 深空工作台组件</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <canvas class="starfield" id="starfield" aria-hidden="true"></canvas>
+  <div class="sky" aria-hidden="true"></div>
+  <div class="grid-floor" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">A</span><span>ASTRA<small>ALPHA / 3D STAGE</small></span></a>
+    <span class="top-status"><i></i>DEEP SPACE / ONLINE</span>
+    <a class="back" href="../../">← 暖窝</a>
+  </header>
+
+  <main class="stage-app">
+    <div class="intro">
+      <p class="kicker">ZVMS / ASTRA-ALPHA <span>·</span> COMPONENT 03</p>
+      <h1>把卡片<br /><em>放进一条深度轨。</em></h1>
+      <p class="lede">纯 CSS 透视 + Canvas 星场。卡片不是浮起来的玻璃，而是停在空间里的模块；导航是一条可以读数的轨。</p>
+      <div class="actions">
+        <button class="astra-btn astra-btn--solid" type="button" data-warp>WARP / 跃迁</button>
+        <button class="astra-btn" type="button" data-reset>RESET / 复位</button>
+      </div>
+    </div>
+
+    <div class="orbit" aria-hidden="true">
+      <span class="orbit-ring orbit-ring--a"></span>
+      <span class="orbit-ring orbit-ring--b"></span>
+      <span class="orbit-ring orbit-ring--c"></span>
+      <span class="orbit-core"></span>
+      <small>AUTH / LOCKED</small>
+    </div>
+
+    <section class="stage-scene" aria-label="Astra 深度卡片">
+      <div class="stage-world" id="stage-world">
+        <article class="module is-active" data-index="0" tabindex="0" aria-label="义工大厅">
+          <div class="brackets" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <header><span>MODULE / 01</span><b>ONLINE</b></header>
+          <p class="module-code">HOME / LOBBY</p>
+          <h2>义工大厅</h2>
+          <p class="module-copy">今天有 3 场活动正在进行。最近的一场在图书馆二层，距离签到还有 12 分钟。</p>
+          <dl><div><dt>进行中</dt><dd>03</dd></div><div><dt>本周时长</dt><dd>7.5<span>h</span></dd></div></dl>
+          <span class="module-foot">CLICK TO FOCUS <i>↗</i></span>
+        </article>
+
+        <article class="module" data-index="1" tabindex="0" aria-label="活动列表">
+          <div class="brackets" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <header><span>MODULE / 02</span><b>14:00</b></header>
+          <p class="module-code">EVENTS / LIST</p>
+          <h2>活动列表</h2>
+          <p class="module-copy">按时间与地点排列的义工活动。筛选器保留在轨道左侧，不遮挡卡片。</p>
+          <dl><div><dt>可报名</dt><dd>12</dd></div><div><dt>待确认</dt><dd>03</dd></div></dl>
+          <span class="module-foot">CLICK TO FOCUS <i>↗</i></span>
+        </article>
+
+        <article class="module" data-index="2" tabindex="0" aria-label="个人档案">
+          <div class="brackets" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <header><span>MODULE / 03</span><b>126h</b></header>
+          <p class="module-code">PROFILE / ARCHIVE</p>
+          <h2>个人档案</h2>
+          <p class="module-copy">时长、证书与活动记录。数字用等宽字体，固定在卡片的右下读数区。</p>
+          <dl><div><dt>累计时长</dt><dd>126<span>h</span></dd></div><div><dt>证书</dt><dd>04</dd></div></dl>
+          <span class="module-foot">CLICK TO FOCUS <i>↗</i></span>
+        </article>
+
+        <article class="module" data-index="3" tabindex="0" aria-label="通知">
+          <div class="brackets" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <header><span>MODULE / 04</span><b>02 NEW</b></header>
+          <p class="module-code">INBOX / SIGNAL</p>
+          <h2>通知</h2>
+          <p class="module-copy">活动变更、审核结果与系统消息。新消息只用一条青色信号线标记。</p>
+          <dl><div><dt>未读</dt><dd>02</dd></div><div><dt>本周</dt><dd>09</dd></div></dl>
+          <span class="module-foot">CLICK TO FOCUS <i>↗</i></span>
+        </article>
+
+        <article class="module" data-index="4" tabindex="0" aria-label="设置">
+          <div class="brackets" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <header><span>MODULE / 05</span><b>SYSTEM</b></header>
+          <p class="module-code">SYSTEM / CONFIG</p>
+          <h2>设置</h2>
+          <p class="module-copy">主题、通知与账号。所有开关都保持 2px 圆角的仪器感，不使用胶囊。</p>
+          <dl><div><dt>主题</dt><dd>DARK</dd></div><div><dt>版本</dt><dd>3D.05</dd></div></dl>
+          <span class="module-foot">CLICK TO FOCUS <i>↗</i></span>
+        </article>
+      </div>
+    </section>
+
+    <nav class="depth-rail" aria-label="深度轨导航">
+      <button class="rail-arrow" type="button" data-step="-1" aria-label="上一个模块">←</button>
+      <div class="rail-main">
+        <div class="rail-track" aria-hidden="true"><span class="rail-progress"></span></div>
+        <div class="rail-ticks" role="tablist">
+          <button class="rail-tick is-active" type="button" role="tab" aria-selected="true" data-index="0"><span>01</span></button>
+          <button class="rail-tick" type="button" role="tab" aria-selected="false" data-index="1"><span>02</span></button>
+          <button class="rail-tick" type="button" role="tab" aria-selected="false" data-index="2"><span>03</span></button>
+          <button class="rail-tick" type="button" role="tab" aria-selected="false" data-index="3"><span>04</span></button>
+          <button class="rail-tick" type="button" role="tab" aria-selected="false" data-index="4"><span>05</span></button>
+        </div>
+      </div>
+      <span class="rail-counter"><b id="rail-current">01</b> / 05</span>
+      <button class="rail-arrow" type="button" data-step="1" aria-label="下一个模块">→</button>
+    </nav>
+
+    <div class="zoom-hud" aria-label="场景缩放">
+      <span>SCENE</span>
+      <button type="button" data-zoom="-1" aria-label="缩小">−</button>
+      <b id="zoom-value">100%</b>
+      <button type="button" data-zoom="1" aria-label="放大">+</button>
+    </div>
+
+    <div class="gyro-hud" data-gyro-hud aria-live="polite">
+      <span class="gyro-hud__dot" aria-hidden="true"></span>
+      <span data-gyro-copy>陀螺仪 / 检测中</span>
+      <button type="button" data-gyro>启用</button>
+    </div>
+
+    <footer class="stage-foot">
+      <span>COMPONENT / ASTRA-ALPHA</span>
+      <span>POINTER MOVE = PARALLAX · CLICK CARD = FOCUS</span>
+      <a href="../../skills/astra-alpha/SKILL.md">打开 Skill ↗</a>
+    </footer>
+  </main>
+
+  <script src="./demo.js"></script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="../../favicon.svg" />
+  <meta name="theme-color" content="#f5f4ed" />
+  <title>拾级 · 纸墨导航组件</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="paper-noise" aria-hidden="true"></div>
+
+  <div class="shell" id="shell">
+    <aside class="sidebar" aria-label="拾级导航">
+      <div class="brand">
+        <a class="brand-mark" href="../../" aria-label="回到暖窝">
+          <span></span><span></span><span></span>
+        </a>
+        <span class="brand-name">拾级<small>THE STAIRS</small></span>
+      </div>
+      <p class="brand-tag">高中生 AI 学习助手</p>
+
+      <nav class="nav" aria-label="学习导航">
+        <section class="nav-group">
+          <h2 class="nav-title">今日学习</h2>
+          <a class="nav-item is-active" href="#today" data-page="today" data-subject="#ad5334" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h5"/></svg>
+            <span>今日学习</span>
+          </a>
+        </section>
+        <section class="nav-group">
+          <h2 class="nav-title">学习工具</h2>
+          <a class="nav-item" href="#tools" data-page="tools" data-subject="#ad5334">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V7l8-3 8 3v12M8 19v-7h8v7"/></svg>
+            <span>学习工具</span>
+          </a>
+        </section>
+        <section class="nav-group">
+          <h2 class="nav-title">语文</h2>
+          <a class="nav-item" href="#chinese" data-page="tools" data-subject="#af442a">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h9a5 5 0 0 1 0 10H5zM5 14h10a5 5 0 0 1 0 10H5z"/></svg>
+            <span>语文空间</span>
+          </a>
+          <a class="nav-item" href="#math" data-page="tools" data-subject="#2f5fd0">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14M5 19h14M8 9l8 6M16 9l-8 6"/></svg>
+            <span>数学探究</span>
+          </a>
+          <a class="nav-item" href="#english" data-page="tools" data-subject="#137869">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v10H8l-4 4z"/><path d="M8 10h8M8 13h5"/></svg>
+            <span>英语读写</span>
+          </a>
+        </section>
+        <section class="nav-group">
+          <h2 class="nav-title">我的</h2>
+          <a class="nav-item" href="#profile" data-page="today" data-subject="#ad5334">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 21c1.4-4 4-6 7-6s5.6 2 7 6"/></svg>
+            <span>学习档案</span>
+          </a>
+        </section>
+      </nav>
+
+      <div class="sidebar-foot">
+        <button class="collapse" type="button" aria-expanded="true" aria-controls="shell" data-collapse>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 7-5 5 5 5"/></svg>
+          <span>收起侧栏</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topline">
+        <a class="back" href="../../">← 暖窝</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换深浅色">深色</button>
+      </div>
+
+      <div class="page-stage" id="page-stage">
+        <section class="page is-active" data-view="today" aria-label="今日学习">
+          <header class="page-head">
+            <p class="date">2026 年 12 月 4 日 · 星期五</p>
+            <h1>下午好，<em>同学</em></h1>
+            <p class="page-lede">今天也拾级而上。从一道题、一个词或一段文字开始。</p>
+          </header>
+
+          <section class="card today-card" aria-labelledby="today-title">
+            <div class="card-head">
+              <div>
+                <p class="card-kicker">LEARNING / 01</p>
+                <h2 id="today-title">学习积累</h2>
+              </div>
+              <div class="segmented" role="group" aria-label="统计范围">
+                <button class="is-active" type="button" data-range="today">今日</button>
+                <button type="button" data-range="total">累计</button>
+              </div>
+            </div>
+            <dl class="stats">
+              <div><dt>作答</dt><dd data-stat="attempts">8</dd><span>题</span></div>
+              <div><dt>单词</dt><dd data-stat="words">15</dd><span>个</span></div>
+              <div><dt>写作版本</dt><dd data-stat="writing">1</dd><span>版</span></div>
+            </dl>
+            <p class="card-note">学习记录只用于生成复盘，不会公开。切换“累计”查看本学期总量。</p>
+          </section>
+
+          <div class="two-col">
+            <section class="card calendar-card" aria-labelledby="calendar-title">
+              <div class="card-head">
+                <div>
+                  <p class="card-kicker">CALENDAR / 12</p>
+                  <h2 id="calendar-title">学习月历</h2>
+                </div>
+                <span class="month">2026.12</span>
+              </div>
+              <div class="calendar" id="calendar" aria-hidden="true"></div>
+              <div class="calendar-legend"><i></i>有学习记录 <i></i>今天</div>
+            </section>
+
+            <section class="card actions-card" aria-labelledby="actions-title">
+              <div class="card-head">
+                <div>
+                  <p class="card-kicker">NEXT / 03</p>
+                  <h2 id="actions-title">快捷练习</h2>
+                </div>
+              </div>
+              <a class="action" href="#math" style="--subject:#2f5fd0" data-page="tools">
+                <span class="action-icon">∫</span><span><b>数学每日一题</b><small>从题库抽一题</small></span><i>↗</i>
+              </a>
+              <a class="action" href="#english" style="--subject:#137869" data-page="tools">
+                <span class="action-icon">Aa</span><span><b>背单词</b><small>识别、选择、拼写</small></span><i>↗</i>
+              </a>
+              <a class="action" href="#chinese" style="--subject:#af442a" data-page="tools">
+                <span class="action-icon">文</span><span><b>默写训练</b><small>逐字对比，标出错漏</small></span><i>↗</i>
+              </a>
+            </section>
+          </div>
+        </section>
+
+        <section class="page" data-view="tools" aria-label="学习工具" hidden>
+          <header class="page-head">
+            <p class="date">学习工具 / 2026.12</p>
+            <h1>把练习，<em>放回纸上。</em></h1>
+            <p class="page-lede">这一页演示同一套纸墨语言下的二级页面，以及横向推纸转场。</p>
+          </header>
+
+          <div class="tool-grid">
+            <a class="card tool" href="#diagnose" style="--subject:#2f5fd0"><span class="tool-no">01</span><h2>拍题诊断</h2><p>拍下不会的题，分层讲解，再生成同构变式。</p><span class="tool-link">打开 ↗</span></a>
+            <a class="card tool" href="#words" style="--subject:#137869"><span class="tool-no">02</span><h2>背单词</h2><p>识别、选择、拼写三段式，重复只算一次。</p><span class="tool-link">打开 ↗</span></a>
+            <a class="card tool" href="#dictation" style="--subject:#af442a"><span class="tool-no">03</span><h2>默写训练</h2><p>逐字对比，标出错字漏字，回到原文语境。</p><span class="tool-link">打开 ↗</span></a>
+            <a class="card tool" href="#essay" style="--subject:#ad5334"><span class="tool-no">04</span><h2>作文批改</h2><p>结构、论据、语言三层反馈，保留你的原句。</p><span class="tool-link">打开 ↗</span></a>
+          </div>
+
+          <section class="card transition-note">
+            <p class="card-kicker">MOTION / PUSH PAPER</p>
+            <h2>侧栏收起，纸页换场。</h2>
+            <p>优先使用 View Transitions API：只给内容面命名，根快照不动；前进从左、后退从右。不支持时退化为方向感知的 300ms 关键帧。折叠侧栏时，宽度、标签与分组标题一起收，240ms 完成。</p>
+            <button class="paper-btn" type="button" data-replay>重播推纸转场</button>
+          </section>
+        </section>
+      </div>
+
+      <footer class="foot">
+        <span>COMPONENT / 拾级</span>
+        <span>纸色 + 墨色 + 学科色 · 2026</span>
+        <a href="../../skills/stairs/SKILL.md">打开 Skill ↗</a>
+      </footer>
+    </main>
+  </div>
+
+  <nav class="mobile-nav" aria-label="移动端导航">
+    <a class="is-active" href="#today" data-page="today" data-subject="#ad5334" aria-current="page"><span>今</span>今日</a>
+    <a href="#tools" data-page="tools" data-subject="#ad5334"><span>具</span>工具</a>
+    <a href="#chinese" data-page="tools" data-subject="#af442a"><span>文</span>语文</a>
+    <a href="#math" data-page="tools" data-subject="#2f5fd0"><span>数</span>数学</a>
+    <a href="#english" data-page="tools" data-subject="#137869"><span>英</span>英语</a>
+  </nav>
+
+  <script src="./demo.js"></script>
+</body>
+</html>
