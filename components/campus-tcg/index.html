@@ -11,22 +11,24 @@
 <body>
   <div class="weave" aria-hidden="true"></div>
 
-  <header class="topbar">
+  <header class="topbar" id="topbar">
     <a class="brand" href="../../"><span class="brand-seal" aria-hidden="true">学</span><span>校园卡牌对战<small>CAMPUS TCG</small></span></a>
-    <nav aria-label="主导航">
-      <a class="active" href="#landing" aria-current="page">介绍</a>
-      <a href="#demo">大厅</a>
-      <a href="#dice">匹配</a>
-      <a href="#card">阵容</a>
-      <a href="#demo">抽卡</a>
-      <a href="#about">资料</a>
+    <nav aria-label="主导航" id="main-nav">
+      <a class="active" href="#landing" data-page="landing" aria-current="page">介绍</a>
+      <a href="#lobby" data-page="lobby">大厅</a>
+      <a href="#gacha" data-page="gacha">抽卡</a>
+      <a href="#lineup" data-page="lineup">阵容</a>
+      <a href="#match" data-page="match">匹配</a>
+      <a href="#chat" data-page="chat">聊天</a>
+      <a href="#profile" data-page="profile">资料</a>
     </nav>
-    <span class="coins" aria-label="金币">120</span>
+    <span class="coins" aria-label="金币" id="coin-display">1250</span>
     <a class="back" href="../../">← 暖窝</a>
   </header>
 
-  <main>
-    <section class="landing" id="landing">
+  <main id="app">
+    <!-- Landing Page -->
+    <section class="page landing" id="page-landing" data-page="landing">
       <div class="landing-orbit" aria-hidden="true">
         <span class="orbit-ring r1"></span>
         <span class="orbit-ring r2"></span>
@@ -41,8 +43,8 @@
         </h1>
         <p class="landing-sub">语数英物化生技体，八门学科的对决。<br />收集角色，打出连携，赢下对局。</p>
         <div class="landing-cta">
-          <button class="primary" type="button" data-replay-words>重播入场</button>
-          <a class="button" href="#demo">查看演示</a>
+          <a class="primary" href="#lobby">进入大厅</a>
+          <button class="button" type="button" data-replay-words>重播入场</button>
         </div>
         <ul class="landing-runes" aria-label="八门学科">
           <li class="subject-chi" style="--i:0">语文</li>
@@ -62,13 +64,13 @@
     <section class="landing-strip">
       <article class="feature"><span class="f-num">01 / DICE</span><h3>学科骰与反应</h3><p>每回合八枚学科骰，可整体重掷一次。用学科命中附着触发反应，改变整局走向。</p></article>
       <article class="feature"><span class="f-num">02 / SQUAD</span><h3>三英连携</h3><p>三人阵容，普攻、战技、爆发三段成长。能量与召唤物叠加，找准爆发时机。</p></article>
-      <article class="feature"><span class="f-num">03 / LIVE</span><h3>实时对战</h3><p>服务器权威结算，WebSocket 实时同步。天梯匹配、房间约战，或先与人机练手。</p></article>
+      <article class="feature"><span class="f-num">03 / DUEL</span><h3>决斗茶桌</h3><p>在模拟房间里体验匹配与结算，也可以进练习场亲手掷骰、出牌。</p></article>
     </section>
 
-    <section class="section" id="demo">
+    <section class="section" id="demo-components">
       <header class="section-head">
         <span class="sec-no">02</span>
-        <div><h2>演示台</h2><p>骰子、翻牌、命中反馈。每个动作至少给“字 + 抖 + 光”三级反馈。</p></div>
+        <div><h2>演示台</h2><p>骰子、翻牌、命中反馈。每个动作至少给"字 + 抖 + 光"三级反馈。</p></div>
         <span class="sec-code">FX / 03</span>
       </header>
 
@@ -76,7 +78,7 @@
         <section class="panel dice-panel" id="dice">
           <div class="panel-head"><div><span class="panel-kicker">ROLL / DICE</span><h2>学科骰</h2></div><button class="button button--small" type="button" data-roll>掷骰</button></div>
           <div class="dice-row" id="dice-row" aria-live="polite"></div>
-          <p class="panel-note" id="dice-note">点击“掷骰”，八枚骰子同时滚动 600ms 后落定。</p>
+          <p class="panel-note" id="dice-note">点击"掷骰"，八枚骰子同时滚动 600ms 后落定。</p>
         </section>
 
         <section class="panel card-panel" id="card">
@@ -114,13 +116,355 @@
       <div class="about-grid">
         <div class="about-copy">
           <p>面板、按钮与导航都去掉圆角，改用八边切角；骰子是六边形，卡牌用 9px 切角。持续运动全屏只允许一个：轨道环转的时候，卡牌不浮。</p>
-          <p>反馈链固定为“音 → 字 → 抖 → 粒子”。本组件不加载音频，保留视觉三级：伤害数字、屏幕轻抖、冲击环与火花。</p>
+          <p>反馈链固定为"音 → 字 → 抖 → 粒子"。本组件不加载音频，保留视觉三级：伤害数字、屏幕轻抖、冲击环与火花。</p>
         </div>
         <dl class="about-facts">
           <div><dt>字体</dt><dd>宋体 display<br />系统 sans / mono</dd></div>
           <div><dt>形状</dt><dd>切角面板<br />六边形骰</dd></div>
           <div><dt>学科色</dt><dd>语 #e8698c<br />数 #5b8cff</dd></div>
         </dl>
+      </div>
+    </section>
+
+    <!-- Lobby Page -->
+    <section class="page hall-page" id="page-lobby" data-page="lobby" hidden>
+      <div class="boot" id="boot" aria-hidden="true">
+        <div class="boot-core">
+          <div class="boot-crest"><span></span></div>
+          <div class="boot-log">
+            <span style="--i:0">initializing subject core…</span>
+            <span style="--i:1">verifying deck data…</span>
+            <span style="--i:2">preparing local duel table…</span>
+            <span style="--i:3">欢迎回来，学者</span>
+          </div>
+          <div class="boot-bar"><i></i></div>
+        </div>
+      </div>
+
+      <div class="hall">
+        <div class="hall-sky" aria-hidden="true">
+          <span class="sky-ring a"></span>
+          <span class="sky-ring b"></span>
+          <span class="sky-ring c"></span>
+          <span class="sky-glow"></span>
+        </div>
+
+        <header class="hall-top">
+          <div class="hall-id">
+            <span class="kicker">HALL · 大厅</span>
+            <h1>欢迎回来，<span id="username-display">学者</span></h1>
+            <p class="hall-lineup">
+              <span>出战阵容</span>
+              <span class="squad-chips" id="squad-display"></span>
+            </p>
+            <p class="demo-notice">本地模拟大厅 · 不连接服务器，数据仅保存在本机浏览器</p>
+          </div>
+          <div class="hall-cta">
+            <a class="slot-button" href="#match">
+              <span class="sb-kicker">RANKED</span>
+              <span class="sb-main">开始匹配</span>
+            </a>
+          </div>
+        </header>
+
+        <div class="hall-body">
+          <nav class="hall-rail" aria-label="大厅功能">
+            <a class="rail-tab" style="--i:0" href="#match">
+              <span class="rt-idx">壹</span>
+              <span class="rt-text"><b>匹配对战</b><i>创建或加入模拟房间</i></span>
+            </a>
+            <a class="rail-tab rail-tab-new" style="--i:1" href="#practice">
+              <span class="rt-idx">新</span>
+              <span class="rt-text"><b>练习模式</b><i>熟悉骰子、出牌与结算流程</i></span>
+            </a>
+            <a class="rail-tab" style="--i:2" href="#chat">
+              <span class="rt-idx">貳</span>
+              <span class="rt-text"><b>大厅聊天</b><i>体验本地聊天与示例回复</i></span>
+            </a>
+            <a class="rail-tab" style="--i:3" href="#gacha">
+              <span class="rt-idx">參</span>
+              <span class="rt-text"><b>角色抽卡</b><i>招募新角色，含保底机制</i></span>
+            </a>
+            <a class="rail-tab" style="--i:4" href="#lineup">
+              <span class="rt-idx">肆</span>
+              <span class="rt-text"><b>出战阵容</b><i>编成三人卡组，随时调整</i></span>
+            </a>
+            <a class="rail-tab" style="--i:5" href="#profile">
+              <span class="rt-idx">伍</span>
+              <span class="rt-text"><b>个人资料</b><i>战绩、金币与历史对局</i></span>
+            </a>
+          </nav>
+
+          <aside class="hall-show" data-tilt="3">
+            <div class="show-crest" aria-hidden="true">
+              <span class="crest-glyph">陣</span>
+              <i class="orb"></i>
+            </div>
+            <p class="show-kicker">出战阵容 / SQUAD</p>
+            <div class="show-squad" id="show-squad"></div>
+            <p class="show-note" id="show-note">三英连携，找准爆发时机一举制胜。</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gacha Page -->
+    <section class="page gacha-page" id="page-gacha" data-page="gacha" hidden>
+      <div class="panel">
+        <span class="panel-braid" aria-hidden="true"></span>
+
+        <header class="gacha-head">
+          <div>
+            <span class="kicker">RECRUIT · 招募</span>
+            <h1>角色抽卡</h1>
+          </div>
+          <div class="gacha-wallet">
+            <span class="gw-label">金币</span>
+            <strong id="gacha-coins">1250</strong>
+          </div>
+        </header>
+
+        <div class="pity-wrap">
+          <div class="pity-meta">
+            <span>保底进度</span>
+            <span><b id="gacha-pity">0</b> / 10</span>
+          </div>
+          <div class="pity-bar" id="gacha-pity-bar" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
+            <span style="width: 0%"></span>
+          </div>
+          <p class="pity-note">出角色概率 20%，8 抽起软保底，10 抽必出；重复角色转化 100 金币。</p>
+        </div>
+
+        <form class="gacha-actions" id="gacha-form">
+          <button type="button" data-action="single" class="button">单抽<small>100</small></button>
+          <button type="button" data-action="ten" class="primary">十连<small>900</small></button>
+        </form>
+        <p class="demo-notice">本地模拟抽卡 · 保底与金币仅在本机结算</p>
+        <p id="gacha-status" class="muted" role="status" aria-live="polite"></p>
+
+        <h2>卡池</h2>
+        <div class="card-grid" id="gacha-pool"></div>
+
+        <h2>已拥有</h2>
+        <ul class="owned-row" id="gacha-owned"></ul>
+      </div>
+    </section>
+
+    <!-- Gacha Reveal Overlay -->
+    <div id="gacha-reveal" class="gacha-reveal" hidden aria-live="polite" style="display: none"></div>
+
+    <!-- Lineup Page -->
+    <section class="page lineup-page" id="page-lineup" data-page="lineup" hidden>
+      <div class="panel">
+        <span class="panel-braid" aria-hidden="true"></span>
+
+        <header class="lineup-head">
+          <div>
+            <span class="kicker">SQUAD · 阵容</span>
+            <h1>出战阵容</h1>
+            <p class="muted">每场 3 名角色，允许重复。点击角色添加到卡槽，点击卡槽中的角色移除。</p>
+          </div>
+          <div class="lineup-count-wrap">
+            <span class="lc-num">已选 <b id="lineup-count" class="count">0</b> / 3</span>
+            <span class="lc-actions">
+              <button type="button" id="lineup-save" class="primary">保存阵容</button>
+              <a class="button" href="#match">去匹配</a>
+            </span>
+          </div>
+        </header>
+
+        <p id="lineup-status" class="demo-notice" role="status" aria-live="polite">本地模拟阵容 · 修改会自动保存到本机浏览器</p>
+        <div class="lineup-slots" id="lineup-slots"></div>
+
+        <h2>角色卡册</h2>
+        <div class="card-grid binder" id="lineup-pool"></div>
+      </div>
+    </section>
+
+    <!-- Match Page -->
+    <section class="page match-page" id="page-match" data-page="match" hidden>
+      <div class="panel arena">
+        <span class="panel-braid" aria-hidden="true"></span>
+
+        <header class="arena-head">
+          <div>
+            <span class="kicker">MATCH · 匹配</span>
+            <h1>决斗茶桌</h1>
+            <p class="muted">当前阵容：<span id="match-lineup-display">尚未设置</span></p>
+            <p class="demo-notice">本地模拟匹配 · 房间、准备与对局均为浏览器内演出</p>
+          </div>
+
+          <fieldset class="mode-seals">
+            <legend class="sr-only">对局模式</legend>
+            <label class="seal">
+              <input type="radio" name="mode" value="standard" checked>
+              <span><b>标准 3v3</b><small>三人卡组 · 完整规则</small></span>
+            </label>
+            <label class="seal">
+              <input type="radio" name="mode" value="single">
+              <span><b>单卡 1v1</b><small>单角色速战</small></span>
+            </label>
+          </fieldset>
+        </header>
+
+        <div class="match-actions">
+          <button type="button" id="create-room" class="primary">创建房间</button>
+          <button type="button" id="quick-match" class="accent">快速匹配</button>
+          <a class="button" href="#practice">练习模式</a>
+        </div>
+        <p id="match-status" class="muted conn-status" role="status" aria-live="polite">点击"创建房间"或"快速匹配"开始（本地模拟）。</p>
+
+        <div class="lobby-grid">
+          <div class="lobby-col">
+            <h2>在线学者</h2>
+            <ul id="online-list" class="online-list" aria-live="polite"></ul>
+          </div>
+          <div class="lobby-col">
+            <h2>待战房间</h2>
+            <ul id="room-list" class="room-list" aria-live="polite"></ul>
+          </div>
+        </div>
+
+        <div id="room-panel" class="room-panel" hidden>
+          <div class="room-head">
+            <h2>对局台</h2>
+            <button type="button" id="leave-room" class="link-button">离开房间</button>
+          </div>
+          <div class="duel-seats" id="room-seats"></div>
+          <p id="room-info" class="muted room-info" role="status" aria-live="polite"></p>
+          <div class="room-actions">
+            <button type="button" id="ready-toggle" class="primary" aria-pressed="false">准备</button>
+            <button type="button" id="start-game" class="primary" hidden>开始对局</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chat Page -->
+    <section class="page chat-page" id="page-chat" data-page="chat" hidden>
+      <div class="panel chat-room">
+        <span class="panel-braid" aria-hidden="true"></span>
+
+        <header class="chat-head">
+          <div>
+            <span class="kicker">CHAT · 世界频道</span>
+            <h1>大厅聊天</h1>
+          </div>
+          <span class="chat-online" id="chat-online-count">在线 —</span>
+        </header>
+
+        <p class="demo-notice">本地模拟频道 · 消息只显示在当前页面，不会发送到服务器</p>
+
+        <div class="lobby-grid">
+          <aside class="lobby-col">
+            <h2>在线学者</h2>
+            <ul id="chat-online-list" class="online-list" aria-live="polite"></ul>
+          </aside>
+
+          <div class="lobby-col chat-main">
+            <ul id="chat-log" class="chat-log" aria-live="polite"></ul>
+            <form id="chat-form" class="chat-form">
+              <label for="chat-input" class="sr-only">消息</label>
+              <input id="chat-input" type="text" maxlength="500" placeholder="说点什么…" autocomplete="off">
+              <button type="submit" class="primary">发送</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Profile Page -->
+    <section class="page profile-page" id="page-profile" data-page="profile" hidden>
+      <div class="panel">
+        <span class="panel-braid" aria-hidden="true"></span>
+
+        <header class="profile-hero">
+          <div class="profile-medal" aria-hidden="true">学</div>
+          <div class="profile-id">
+            <span class="kicker">SCHOLAR · 学者档案</span>
+            <h1 id="profile-name">学者</h1>
+            <p class="muted">总对局 <b class="mono" id="profile-total">0</b> · 金币 <b class="mono gold" id="profile-coins">1250</b></p>
+          </div>
+          <div class="winrate" id="profile-winrate" style="--rate: 0%">
+            <span class="wr-inner">
+              <span class="wr-value" id="profile-wr-value">0%</span>
+              <span class="wr-label">胜率</span>
+            </span>
+          </div>
+        </header>
+
+        <div class="stat-cards">
+          <div class="stat-card win"><div class="value" id="stat-wins">0</div><div class="label">胜场</div></div>
+          <div class="stat-card lose"><div class="value" id="stat-losses">0</div><div class="label">负场</div></div>
+          <div class="stat-card draw"><div class="value" id="stat-draws">0</div><div class="label">平场</div></div>
+          <div class="stat-card coin"><div class="value" id="stat-coins">1250</div><div class="label">金币</div></div>
+        </div>
+
+        <p id="profile-practice" class="demo-notice">练习记录：0 胜 0 负 · 不计入天梯。</p>
+
+        <section class="profile-block">
+          <h2>已拥有角色</h2>
+          <ul class="owned-row" id="profile-owned"></ul>
+        </section>
+
+        <section class="profile-block">
+          <h2>战绩历史</h2>
+          <div class="table-wrap">
+            <table class="data-table history-table">
+              <thead><tr><th>时间</th><th>对手</th><th>结果</th><th>金币</th></tr></thead>
+              <tbody id="profile-history"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- Practice Page -->
+    <section class="page practice-page" id="page-practice" data-page="practice" hidden>
+      <div class="panel game-panel">
+        <div id="practice-banner" class="turn-banner" role="status" aria-live="polite">
+          <strong id="practice-turn">你的回合</strong>
+          <span id="practice-phase" class="phase">掷骰阶段</span>
+        </div>
+        <p class="demo-notice">本地人机模拟 · 胜负只写入练习记录，不计入天梯</p>
+
+        <div class="battlefield-simple">
+          <div class="side">
+            <div class="side-head"><h2>练习假人</h2></div>
+            <div class="board-simple" id="practice-opponent"></div>
+          </div>
+          <div class="side">
+            <div class="side-head"><h2>你</h2></div>
+            <div class="board-simple" id="practice-self"></div>
+          </div>
+        </div>
+
+        <div class="game-controls">
+          <div class="dice-area">
+            <div class="area-label">骰子 <span id="practice-dice-count" class="muted"></span></div>
+            <div id="practice-dice-tray" class="dice-tray"></div>
+            <button type="button" id="practice-reroll" class="button button--small">重掷</button>
+            <p id="practice-cost" class="muted practice-cost">点击骰子选择花费，不选则自动支付</p>
+          </div>
+          <div class="action-area">
+            <div class="area-label">行动</div>
+            <div id="practice-action-bar" class="action-bar">
+              <button type="button" data-action="attack" class="action-btn">普攻<small>1本系+2任意 · 2伤</small></button>
+              <button type="button" data-action="skill" class="action-btn">战技<small>3本系 · 4伤</small></button>
+              <button type="button" data-action="burst" class="action-btn">爆发<small>3本系+满能量 · 8伤</small></button>
+              <button type="button" data-action="end" class="action-btn primary">结束回合</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="log-area">
+          <div class="log-head">
+            <h2>日志</h2>
+            <span id="practice-record" class="muted">练习战绩 0 胜 0 负</span>
+            <button type="button" id="practice-reset" class="link-button">重置练习</button>
+          </div>
+          <ul id="practice-log" class="game-log" aria-live="polite"></ul>
+        </div>
       </div>
     </section>
   </main>

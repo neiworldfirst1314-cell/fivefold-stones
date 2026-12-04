@@ -24,38 +24,88 @@
       <nav class="nav" aria-label="学习导航">
         <section class="nav-group">
           <h2 class="nav-title">今日学习</h2>
-          <a class="nav-item is-active" href="#today" data-page="today" data-subject="#ad5334" aria-current="page">
+          <a class="nav-item is-active" href="#/" data-route="today" data-subject="#ad5334" aria-current="page">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h5"/></svg>
-            <span>今日学习</span>
+            <span>每日任务</span>
+          </a>
+          <a class="nav-item" href="#/coach" data-route="coach" data-subject="#ad5334">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 7h7l-5.5 4.5L18 20l-6-4.5L6 20l1.5-6.5L2 9h7z"/></svg>
+            <span>AI 学习教练</span>
           </a>
         </section>
         <section class="nav-group">
           <h2 class="nav-title">学习工具</h2>
-          <a class="nav-item" href="#tools" data-page="tools" data-subject="#ad5334">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V7l8-3 8 3v12M8 19v-7h8v7"/></svg>
-            <span>学习工具</span>
+          <a class="nav-item" href="#/courseware" data-route="courseware" data-subject="#ad5334">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v10H4zM2 19h20M9 15v4M15 15v4"/></svg>
+            <span>我的课件</span>
+          </a>
+          <a class="nav-item" href="#/library" data-route="library" data-subject="#8a6a2f">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V7h4V5l4-2 4 2v2h4v12M8 19v-7h8v7"/></svg>
+            <span>个人空间</span>
           </a>
         </section>
         <section class="nav-group">
           <h2 class="nav-title">语文</h2>
-          <a class="nav-item" href="#chinese" data-page="tools" data-subject="#af442a">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h9a5 5 0 0 1 0 10H5zM5 14h10a5 5 0 0 1 0 10H5z"/></svg>
+          <a class="nav-item" href="#/chinese" data-route="chinese" data-subject="#af442a">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h9a5 5 0 0 1 0 10H5zM5 14h10a5 5 0 0 1 0 6H5z"/></svg>
             <span>语文空间</span>
           </a>
-          <a class="nav-item" href="#math" data-page="tools" data-subject="#2f5fd0">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14M5 19h14M8 9l8 6M16 9l-8 6"/></svg>
+        </section>
+        <section class="nav-group">
+          <h2 class="nav-title">数学</h2>
+          <a class="nav-item" href="#/math/lab" data-route="math/lab" data-subject="#2f5fd0">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V7l8-3 8 3v12M8 19v-6h8v6"/></svg>
             <span>数学探究</span>
           </a>
-          <a class="nav-item" href="#english" data-page="tools" data-subject="#137869">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v10H8l-4 4z"/><path d="M8 10h8M8 13h5"/></svg>
-            <span>英语读写</span>
+          <a class="nav-item" href="#/math/daily" data-route="math/daily" data-subject="#2f5fd0">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h3M14 12h2M8 16h3M14 16h2"/></svg>
+            <span>每日一题</span>
+          </a>
+          <a class="nav-item" href="#/math/bank" data-route="math/bank" data-subject="#2f5fd0">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V7l8-4 8 4v12M7 19v-7h10v7M10 9h4"/></svg>
+            <span>高考真题库</span>
+          </a>
+          <a class="nav-item" href="#/math/diagnose" data-route="math/diagnose" data-subject="#2f5fd0">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+            <span>拍题诊断与讲解</span>
+          </a>
+          <a class="nav-item" href="#/math/solve" data-route="math/solve" data-subject="#2f5fd0">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 10-10-3-3L5 16zM14 5l3-3 3 3-3 3"/></svg>
+            <span>手写解答评分</span>
+          </a>
+          <a class="nav-item" href="#/math/variant" data-route="math/variant" data-subject="#2f5fd0">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>
+            <span>变式训练</span>
+          </a>
+          <a class="nav-item" href="#/math/mistakes" data-route="math/mistakes" data-subject="#2f5fd0">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4zM9 8h6M9 12h6"/></svg>
+            <span>错题本</span>
+          </a>
+        </section>
+        <section class="nav-group">
+          <h2 class="nav-title">英语</h2>
+          <a class="nav-item" href="#/english/words" data-route="english/words" data-subject="#137869">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18V6l7-3 7 3v12M8 18v-6h8v6M9 8h2M13 8h2"/></svg>
+            <span>背单词</span>
+          </a>
+          <a class="nav-item" href="#/english/practice" data-route="english/practice" data-subject="#137869">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h9"/><path d="M17 16l2 2 3-3"/></svg>
+            <span>出题训练</span>
+          </a>
+          <a class="nav-item" href="#/english/writing" data-route="english/writing" data-subject="#137869">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h7"/></svg>
+            <span>读后续写与应用文</span>
           </a>
         </section>
         <section class="nav-group">
           <h2 class="nav-title">我的</h2>
-          <a class="nav-item" href="#profile" data-page="today" data-subject="#ad5334">
+          <a class="nav-item" href="#/profile" data-route="profile" data-subject="#ad5334">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 21c1.4-4 4-6 7-6s5.6 2 7 6"/></svg>
             <span>学习档案</span>
+          </a>
+          <a class="nav-item" href="#/account/plans" data-route="account/plans" data-subject="#ad5334">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v12H3zM3 11h18M7 15h4"/></svg>
+            <span>账户与套餐</span>
           </a>
         </section>
       </nav>
@@ -75,14 +125,15 @@
       </div>
 
       <div class="page-stage" id="page-stage">
-        <section class="page is-active" data-view="today" aria-label="今日学习">
+        <!-- 每日任务 -->
+        <section class="page is-active" data-view="today" aria-label="每日任务">
           <header class="page-head">
-            <p class="date">2026 年 12 月 4 日 · 星期五</p>
+            <p class="date" id="today-date">2026 年 12 月 4 日 · 星期五</p>
             <h1>下午好，<em>同学</em></h1>
             <p class="page-lede">今天也拾级而上。从一道题、一个词或一段文字开始。</p>
           </header>
 
-          <section class="card today-card" aria-labelledby="today-title">
+          <section class="card today-card paper-workspace" aria-labelledby="today-title">
             <div class="card-head">
               <div>
                 <p class="card-kicker">LEARNING / 01</p>
@@ -98,7 +149,7 @@
               <div><dt>单词</dt><dd data-stat="words">15</dd><span>个</span></div>
               <div><dt>写作版本</dt><dd data-stat="writing">1</dd><span>版</span></div>
             </dl>
-            <p class="card-note">学习记录只用于生成复盘，不会公开。切换“累计”查看本学期总量。</p>
+            <p class="card-note">学习记录只用于生成复盘，不会公开。切换“累计”查看本学期总量，数据保存在本机浏览器。</p>
           </section>
 
           <div class="two-col">
@@ -108,10 +159,15 @@
                   <p class="card-kicker">CALENDAR / 12</p>
                   <h2 id="calendar-title">学习月历</h2>
                 </div>
-                <span class="month">2026.12</span>
               </div>
-              <div class="calendar" id="calendar" aria-hidden="true"></div>
+              <div class="calendar-controls">
+                <button type="button" data-cal-prev aria-label="上个月">‹</button>
+                <span class="month" id="calendar-month">2026.12</span>
+                <button type="button" data-cal-next aria-label="下个月">›</button>
+              </div>
+              <div class="calendar" id="calendar" role="grid" aria-label="学习月历"></div>
               <div class="calendar-legend"><i></i>有学习记录 <i></i>今天</div>
+              <p class="calendar-detail" id="calendar-detail" aria-live="polite"></p>
             </section>
 
             <section class="card actions-card" aria-labelledby="actions-title">
@@ -121,39 +177,60 @@
                   <h2 id="actions-title">快捷练习</h2>
                 </div>
               </div>
-              <a class="action" href="#math" style="--subject:#2f5fd0" data-page="tools">
+              <a class="action" href="#/math/daily" data-route="math/daily" style="--subject:#2f5fd0">
                 <span class="action-icon">∫</span><span><b>数学每日一题</b><small>从题库抽一题</small></span><i>↗</i>
               </a>
-              <a class="action" href="#english" style="--subject:#137869" data-page="tools">
+              <a class="action" href="#/english/words" data-route="english/words" style="--subject:#137869">
                 <span class="action-icon">Aa</span><span><b>背单词</b><small>识别、选择、拼写</small></span><i>↗</i>
               </a>
-              <a class="action" href="#chinese" style="--subject:#af442a" data-page="tools">
+              <a class="action" href="#/chinese/dictation" data-route="chinese/dictation" style="--subject:#af442a">
                 <span class="action-icon">文</span><span><b>默写训练</b><small>逐字对比，标出错漏</small></span><i>↗</i>
               </a>
             </section>
           </div>
         </section>
 
+        <!-- 学习工具 / 学科二级页（动态） -->
         <section class="page" data-view="tools" aria-label="学习工具" hidden>
+          <div id="tools-content"></div>
+        </section>
+
+        <!-- AI 学习教练 -->
+        <section class="page" data-view="coach" aria-label="AI 学习教练" hidden>
           <header class="page-head">
-            <p class="date">学习工具 / 2026.12</p>
-            <h1>把练习，<em>放回纸上。</em></h1>
-            <p class="page-lede">这一页演示同一套纸墨语言下的二级页面，以及横向推纸转场。</p>
+            <p class="date">AI 学习教练 / Coach</p>
+            <h1>你的学习，<em>我来陪伴。</em></h1>
+            <p class="page-lede">本地模拟问答，不会联网。问我问题、寻求建议，或聊聊今天的学习。</p>
           </header>
 
-          <div class="tool-grid">
-            <a class="card tool" href="#diagnose" style="--subject:#2f5fd0"><span class="tool-no">01</span><h2>拍题诊断</h2><p>拍下不会的题，分层讲解，再生成同构变式。</p><span class="tool-link">打开 ↗</span></a>
-            <a class="card tool" href="#words" style="--subject:#137869"><span class="tool-no">02</span><h2>背单词</h2><p>识别、选择、拼写三段式，重复只算一次。</p><span class="tool-link">打开 ↗</span></a>
-            <a class="card tool" href="#dictation" style="--subject:#af442a"><span class="tool-no">03</span><h2>默写训练</h2><p>逐字对比，标出错字漏字，回到原文语境。</p><span class="tool-link">打开 ↗</span></a>
-            <a class="card tool" href="#essay" style="--subject:#ad5334"><span class="tool-no">04</span><h2>作文批改</h2><p>结构、论据、语言三层反馈，保留你的原句。</p><span class="tool-link">打开 ↗</span></a>
+          <div class="card coach-card">
+            <div class="coach-history" id="coach-history" aria-live="polite"></div>
+            <form class="coach-form paper-form" id="coach-form">
+              <label for="coach-input" class="sr-only">输入问题</label>
+              <textarea id="coach-input" rows="2" placeholder="问我关于学习的任何问题…" maxlength="500"></textarea>
+              <button type="submit" class="paper-btn">发送</button>
+            </form>
           </div>
+        </section>
 
-          <section class="card transition-note">
-            <p class="card-kicker">MOTION / PUSH PAPER</p>
-            <h2>侧栏收起，纸页换场。</h2>
-            <p>优先使用 View Transitions API：只给内容面命名，根快照不动；前进从左、后退从右。不支持时退化为方向感知的 300ms 关键帧。折叠侧栏时，宽度、标签与分组标题一起收，240ms 完成。</p>
-            <button class="paper-btn" type="button" data-replay>重播推纸转场</button>
-          </section>
+        <!-- 我的课件 -->
+        <section class="page" data-view="courseware" aria-label="我的课件" hidden>
+          <div id="courseware-content"></div>
+        </section>
+
+        <!-- 个人空间 / 知识库 -->
+        <section class="page" data-view="library" aria-label="个人空间" hidden>
+          <div id="library-content"></div>
+        </section>
+
+        <!-- 学习档案 -->
+        <section class="page" data-view="profile" aria-label="学习档案" hidden>
+          <div id="profile-content"></div>
+        </section>
+
+        <!-- 账户与套餐 -->
+        <section class="page" data-view="account" aria-label="账户与套餐" hidden>
+          <div id="account-content"></div>
         </section>
       </div>
 
@@ -166,11 +243,11 @@
   </div>
 
   <nav class="mobile-nav" aria-label="移动端导航">
-    <a class="is-active" href="#today" data-page="today" data-subject="#ad5334" aria-current="page"><span>今</span>今日</a>
-    <a href="#tools" data-page="tools" data-subject="#ad5334"><span>具</span>工具</a>
-    <a href="#chinese" data-page="tools" data-subject="#af442a"><span>文</span>语文</a>
-    <a href="#math" data-page="tools" data-subject="#2f5fd0"><span>数</span>数学</a>
-    <a href="#english" data-page="tools" data-subject="#137869"><span>英</span>英语</a>
+    <a class="is-active" href="#/" data-route="today" data-scope="today" data-subject="#ad5334" aria-current="page"><span>今</span>今日</a>
+    <a href="#/chinese" data-route="chinese" data-scope="chinese" data-subject="#af442a"><span>文</span>语文</a>
+    <a href="#/math/daily" data-route="math/daily" data-scope="math" data-subject="#2f5fd0"><span>数</span>数学</a>
+    <a href="#/english/words" data-route="english/words" data-scope="english" data-subject="#137869"><span>英</span>英语</a>
+    <a href="#/profile" data-route="profile" data-scope="profile" data-subject="#ad5334"><span>我</span>我的</a>
   </nav>
 
   <script src="./demo.js"></script>

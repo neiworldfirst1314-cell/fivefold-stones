@@ -44,11 +44,11 @@
 
 | Demo | 可以试什么 |
 | --- | --- |
-| [`components/campus-tcg/`](components/campus-tcg/) | 逐词标题、轨道环、学科骰、翻牌、命中反馈 |
+| [`components/campus-tcg/`](components/campus-tcg/) | 从大厅选阵容、抽卡，再到模拟房间掷骰对局，回看本地战绩 |
 | [`components/astra-alpha/`](components/astra-alpha/) | 操控星场和深度轨，用陀螺仪移动卡片，浏览活动和个人中心 |
 | [`components/canary/`](components/canary/) | 筛选义工活动、演示报名、查看时长与通知，切换深浅外观 |
 | [`components/canary-pro/`](components/canary-pro/) | 拉开玻璃抽屉，切换配色，筛选活动，在实验台调节霜面材质 |
-| [`components/stairs/`](components/stairs/) | 分组侧栏折叠、推纸转场、今日卡、月历 |
+| [`components/stairs/`](components/stairs/) | 收起侧栏再翻页，完成数学、词汇或默写练习，在月历和学习档案里回看进度 |
 
 | | |
 | --- | --- |
