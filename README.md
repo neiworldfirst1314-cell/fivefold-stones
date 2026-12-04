@@ -38,16 +38,16 @@
 | --- | --- | --- |
 | <img src="assets/shots/astra-alpha-mobile.jpg" width="220" alt="Canary Astra 移动端" /> | <img src="assets/shots/canary-mobile.jpg" width="220" alt="Canary 移动端" /> | <img src="assets/shots/canary-pro-mobile.jpg" width="220" alt="Canary Pro 移动端" /> |
 
-## 组件
+## 可运行的 Demo
 
 想知道一张截图以外发生了什么，就打开 Demo 亲手试试。五个组件页都可以直接在浏览器中运行。
 
-| 组件 | 演示内容 |
+| Demo | 可以试什么 |
 | --- | --- |
 | [`components/campus-tcg/`](components/campus-tcg/) | 逐词标题、轨道环、学科骰、翻牌、命中反馈 |
-| [`components/astra-alpha/`](components/astra-alpha/) | 深度轨、Canvas 星场、3D 卡片、指针视差、陀螺仪 |
-| [`components/canary/`](components/canary/) | 玻璃侧栏、判定线、切角卡、故障字、透视网格 |
-| [`components/canary-pro/`](components/canary-pro/) | 左缘把手抽屉、弹簧指示器、液态玻璃实验台 |
+| [`components/astra-alpha/`](components/astra-alpha/) | 操控星场和深度轨，用陀螺仪移动卡片，浏览活动和个人中心 |
+| [`components/canary/`](components/canary/) | 筛选义工活动、演示报名、查看时长与通知，切换深浅外观 |
+| [`components/canary-pro/`](components/canary-pro/) | 拉开玻璃抽屉，切换配色，筛选活动，在实验台调节霜面材质 |
 | [`components/stairs/`](components/stairs/) | 分组侧栏折叠、推纸转场、今日卡、月历 |
 
 | | |
@@ -107,8 +107,8 @@ fivefold-stones/
 ## 脱敏与边界
 
 - 截图中的测试账号信息全部替换为「同学 / 2026**** / 学生」；活动名、发起人、头像与管理员入口已隐藏或泛化。
-- 仓库不保存任何账号、密码、Token、Cookie 或 localStorage 数据。
-- 组件 Demo 使用虚构数据，不连接任何后端。
+- 仓库只包含公开说明、脱敏截图和虚构的演示数据。
+- Demo 中的编辑、报名等操作在当前浏览器内模拟，部分状态存在浏览器本地。
 - Canary / Canary Pro / Astra-Alpha 的截图来自公开测试站点；拾级与 Campus TCG 使用其公开预览或组件页截图。
 - 这不是应用源码镜像；需要完整应用请参考上方来源仓库。
 
