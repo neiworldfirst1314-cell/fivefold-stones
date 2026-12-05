@@ -99,7 +99,7 @@ fivefold-stones/
 | 界面 | 来源 |
 | --- | --- |
 | Canary / Canary Pro / Astra-Alpha | `xiaobo2010/zvp5` |
-| 拾级 The Stairs | `xiaobo2010/hs-study` · [原站（需登录）](https://study.xiaobocloud.fun/) |
+| 拾级 The Stairs | `xiaobo2010/hs-study` |
 | Campus TCG | `neiworldfirst1314-cell/swormless-chickles` |
 
 三份设计拆解在 [`docs/`](docs/)：`zvp-design.md`、`stairs-design.md`、`campus-design.md`。

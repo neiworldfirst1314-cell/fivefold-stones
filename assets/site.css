@@ -977,17 +977,6 @@ h1 em {
   transform: translateY(-1px);
 }
 
-.design-links a.live {
-  background: var(--c, var(--accent));
-  color: white;
-  border-color: transparent;
-}
-
-.design-links a.live:hover {
-  background: var(--c2, var(--accent-h));
-  color: white;
-}
-
 /* ----------------------------------------------------------------
    Component Rows
    ---------------------------------------------------------------- */
