@@ -15,6 +15,8 @@ original authors. If you reuse a screenshot, keep this attribution.
 
 The Canary, Canary Pro and Astra-Alpha demos include ZVMS frontend runtime
 files. See the [upstream MIT license](components/canary/LICENSE). The fixture
-layer supplies synthetic data in the browser. The Campus TCG and Stairs
-component demos are locally authored implementations based on the original
-designs.
+layer supplies synthetic data in the browser. The Stairs demo redistributes
+the original frontend and artwork with permission and supplies synthetic data
+through a local adapter. The included Stairs frontend and artwork retain their
+original copyright. The Campus TCG demo is a locally authored implementation
+based on the original design.

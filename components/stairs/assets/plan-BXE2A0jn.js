@@ -1,0 +1,1 @@
+var e={owner:`owner`,ultra:`Pro`,premium:`Plus`,free:`Basic`};function t(t){return e[t]??`Basic`}function n(e){if(!e)return`—`;let n=[];if(typeof e.af==`number`&&e.af>0&&n.push(`AF +${e.af}`),e.plan){let r=`升${t(e.plan)}`;typeof e.planDays==`number`&&e.planDays>0&&(r+=` ${e.planDays} 天`),n.push(r)}return n.length>0?n.join(`，`):`—`}export{t as n,n as t};

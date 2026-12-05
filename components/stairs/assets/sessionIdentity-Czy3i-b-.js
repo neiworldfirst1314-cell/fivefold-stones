@@ -1,0 +1,1 @@
+import{un as e}from"./index-BvLeK6jH.js";var t=null;function n(){let n=e(),r=n.user?`user:${n.user.id}`:`anonymous`;return t===null&&n.loaded&&n.user&&(t=r),r}function r(e){let r=n();return e===r||e===`anonymous`&&t!==null&&r===t}export{n,r as t};

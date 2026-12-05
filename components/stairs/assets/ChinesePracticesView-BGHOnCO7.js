@@ -1,0 +1,1 @@
+import{Aa as e,Ga as t,La as n}from"./index-BvLeK6jH.js";import{t as r}from"./PersonalSpaceView-C5Vj5e_u.js";var i=n({__name:`ChinesePracticesView`,setup(n){return(n,i)=>(t(),e(r,{variant:`chinese`}))}});export{i as default};

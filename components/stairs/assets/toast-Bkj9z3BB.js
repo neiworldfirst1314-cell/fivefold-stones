@@ -1,0 +1,1 @@
+import{no as e,ro as t}from"./index-BvLeK6jH.js";var n=e({items:[]}),r=0;function i(e,t=`success`){let i=++r;n.items.push({id:i,tone:t,message:e}),window.setTimeout(()=>a(i),3600)}function a(e){let t=n.items.findIndex(t=>t.id===e);t!==-1&&n.items.splice(t,1)}function o(){return t(n)}export{i as n,o as r,a as t};

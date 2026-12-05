@@ -1,0 +1,1 @@
+import{zn as e}from"./index-BvLeK6jH.js";var t=`/api/v1/account/plans`,n=`/api/v1/me/storage`;async function r(){return e(t)}async function i(){return e(n)}export{i as n,r as t};

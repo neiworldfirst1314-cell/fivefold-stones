@@ -40,7 +40,7 @@
 
 ## 可运行的 Demo
 
-想知道一张截图以外发生了什么，就打开 Demo 亲手试试。三个 ZVMS 主题使用原版前端，账号、活动和时长由浏览器内的样例数据提供。
+想知道一张截图以外发生了什么，就打开 Demo 亲手试试。三个 ZVMS 主题和拾级使用原版前端，由浏览器提供虚构的账号、活动和学习记录。
 
 | Demo | 可以试什么 |
 | --- | --- |
@@ -48,7 +48,7 @@
 | [`components/astra-alpha/`](components/astra-alpha/) | 操控星场和深度轨，用陀螺仪移动卡片，浏览活动和个人中心 |
 | [`components/canary/`](components/canary/) | 筛选义工活动、演示报名、查看时长与通知，切换深浅外观 |
 | [`components/canary-pro/`](components/canary-pro/) | 拉开原版玻璃抽屉，切换外观，浏览义工列表和通知 |
-| [`components/stairs/`](components/stairs/) | 收起侧栏再翻页，完成数学、词汇或默写练习，在月历和学习档案里回看进度 |
+| [`components/stairs/`](components/stairs/) | 从原版今日学习页进入数学每日挑战，在个人空间查看样例资料，试用 AI 教练的本地示例回复 |
 
 | | |
 | --- | --- |
@@ -114,4 +114,4 @@ fivefold-stones/
 
 ## License
 
-展厅代码与演示适配代码采用 MIT。原版 ZVMS 前端保留上游许可。截图和设计归原作者所有，详见 [`NOTICE.md`](NOTICE.md)。
+展厅代码与演示适配代码采用 MIT。原版 ZVMS 前端保留上游许可。拾级原版前端与素材获授权在展厅发布，详见 [`NOTICE.md`](NOTICE.md)。

@@ -1,0 +1,1 @@
+import{Aa as e,C as t,Ga as n,Ia as r,Jn as i,La as a,eo as o}from"./index-BvLeK6jH.js";var s=a({__name:`ChineseOcrInput`,setup(a){return(a,s)=>(n(),e(t,null,{pending:o(()=>[r(i,{compact:``})]),_:1}))}});export{s as t};
