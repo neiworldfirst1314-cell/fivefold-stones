@@ -1,0 +1,1 @@
+import{Xr as e,Yr as t,Zr as n}from"./index-DSkGLCoi.js";export{n as default,t as registerEntryTarget,e as resolveRouterBase};

@@ -1,0 +1,1 @@
+import{ws as e}from"./index-DSkGLCoi.js";function t(){if(!arguments.length)return[];var t=arguments[0];return e(t)?t:[t]}var n=t;export{n as t};

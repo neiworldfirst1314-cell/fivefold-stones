@@ -1,7 +1,6 @@
 # Attribution
 
-The code in this repository (gallery, skills, component demos)
-is MIT licensed.
+The gallery code and locally authored demo code are MIT licensed.
 
 The design languages, screenshots, names and source references are derived from
 the original projects:
@@ -14,5 +13,8 @@ Screenshots are captured from those projects on 2026-12-04 and are included for
 design reference. They are not relicensed as MIT; all rights remain with the
 original authors. If you reuse a screenshot, keep this attribution.
 
-The component demos are original HTML/CSS/JS implementations distilled from the
-source, not copies of the application bundles.
+The Canary, Canary Pro and Astra-Alpha demos include ZVMS frontend runtime
+files. See the [upstream MIT license](components/canary/LICENSE). The fixture
+layer supplies synthetic data in the browser. The Campus TCG and Stairs
+component demos are locally authored implementations based on the original
+designs.

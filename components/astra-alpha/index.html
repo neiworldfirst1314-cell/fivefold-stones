@@ -1,108 +1,59 @@
 <!doctype html>
-<html lang="zh-CN">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <link rel="icon" href="../../favicon.svg" />
-  <meta name="theme-color" content="#05070d" />
-  <title>Astra-Alpha · ZVMS 深空工作台</title>
-  <link rel="stylesheet" href="./style.css" />
-</head>
-<body>
-  <div class="stage-app" data-stage-root>
-    <div class="stage-app__sky" aria-hidden="true"></div>
-    <div class="stage-app__grid" aria-hidden="true"></div>
-    <div class="stage-app__vignette" aria-hidden="true"></div>
-    <canvas class="starfield" id="starfield" aria-hidden="true"></canvas>
+<!-- Bundled ZVMS frontend assets are MIT licensed (c) 2023 zvms; see ../canary/LICENSE. -->
+<html lang="zh-CN" data-theme="dark" data-zvp-theme="astra-alpha">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; child-src 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#05070d" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="zvms-api-base" content="/api" />
+    <link rel="icon" href="data:," />
+    <title>ZVMS · Astra-Alpha</title>
+    <style>
+      html,
+      body {
+        background: #05070d;
+        color: #e8eefc;
+      }
+    </style>
+    <base id="zvp-base" href="./" />
+    <script>
+      ;(function () {
+        var theme = document.documentElement.getAttribute('data-zvp-theme') || ''
+        var marker = '/components/' + theme + '/'
+        var path = window.location.pathname
+        var index = path.indexOf(marker)
+        var base
+        if (index >= 0) {
+          base = path.slice(0, index + marker.length)
+        } else {
+          base = path
+          if (/\/[^/]*\.[^/]*$/.test(base)) base = base.replace(/[^/]*$/, '')
+          if (!base.endsWith('/')) base += '/'
+        }
+        document.getElementById('zvp-base').href = base
+        window.__ZVMS_BASE_PATH__ = base
+        window.__ZVMS_PAGE_BASE__ = window.location.origin + base
 
-    <header class="home__bar">
-      <a class="home__brand" href="#/" aria-label="ZVMS Astra-Alpha 首页">
-        <span class="home__logo">ZVMS</span>
-        <span class="home__badge">ASTRA</span>
-      </a>
-      <div class="home__actions">
-        <span class="home__user" data-profile-name>同学</span>
-        <a class="home__link" href="../../">主站</a>
-      </div>
-    </header>
+        var style = document.createElement('link')
+        style.rel = 'stylesheet'
+        style.href = base + 'assets/index-CvRc-_6u.css'
+        document.head.appendChild(style)
 
-    <main class="home__main">
-      <nav class="instrument-dock" aria-label="主导航">
-        <div class="dock-head" aria-hidden="true"><span>NAV</span><span class="dock-head-line"></span><span>03</span></div>
-        <button type="button" class="dock-btn is-active" data-view-link="home" aria-label="首页" aria-current="page">
-          <svg class="dock-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10 10 3l7 7M5 8v9h3v-4h4v4h3V8"/></svg>
-          <span class="dock-label">首页</span><span class="dock-led"></span>
-        </button>
-        <button type="button" class="dock-btn" data-view-link="volunteers" aria-label="义工列表">
-          <svg class="dock-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg>
-          <span class="dock-label">义工列表</span><span class="dock-led"></span>
-        </button>
-        <button type="button" class="dock-btn" data-view-link="profile" aria-label="个人中心">
-          <svg class="dock-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="7" r="3"/><path d="M4 17c0-3 2.5-5 6-5s6 2 6 5"/></svg>
-          <span class="dock-label">个人中心</span><span class="dock-led"></span>
-        </button>
-      </nav>
-
-      <div class="stage-scene" data-stage-scene>
-        <div class="scene-zoom" data-scene-zoom>
-          <div class="stage-track" data-track="home">
-            <div class="stage-loading">正在校准空间<span>读取本地演示数据…</span></div>
-          </div>
-          <div class="stage-track" data-track="profile" hidden></div>
-        </div>
-      </div>
-
-      <section class="page-scroll" data-page="volunteers" hidden aria-labelledby="volunteers-title">
-        <div class="page-inner">
-          <header class="page-heading">
-            <p class="page-kicker">02 / 记录</p>
-            <h1 id="volunteers-title">我的义工列表</h1>
-            <p class="page-summary">仅显示演示账号自己的记录 · 每页最多 8 条 · 全部为虚构数据</p>
-          </header>
-          <form class="astra-filter" data-volunteer-filters role="search">
-            <label class="astra-field astra-field--search"><span>搜索</span><input type="search" name="q" placeholder="活动、地点或发起方" autocomplete="off" /></label>
-            <label class="astra-field"><span>状态</span><select name="status"><option value="">全部</option><option value="effective">已记录</option><option value="pending">待确认</option><option value="open">可报名</option><option value="refused">未通过</option></select></label>
-            <label class="astra-field"><span>类型</span><select name="type"><option value="">全部</option><option value="on-campus">校内</option><option value="off-campus">校外</option><option value="social-practice">社会实践</option></select></label>
-            <button class="astra-btn astra-btn--primary" type="submit">筛选</button>
-            <button class="astra-btn" type="reset">重置</button>
-          </form>
-          <div class="page-list-meta"><span data-volunteer-count>0 条记录</span><span>点击卡片查看详情</span></div>
-          <div class="volunteer-grid" data-volunteer-grid></div>
-          <div class="page-state" data-volunteer-empty hidden><b>没有匹配的记录</b><p>清空筛选条件，或到个人中心载入示例数据。</p></div>
-          <div class="volunteer-pager" data-volunteer-pager></div>
-        </div>
-      </section>
-
-      <div class="depth-rail" data-depth-rail>
-        <div class="rail-panel">
-          <div class="rail-track"><div class="rail-progress" data-rail-progress></div><div class="rail-ticks" data-rail-ticks role="tablist" aria-label="模块深度轨"></div></div>
-          <div class="rail-counter"><span data-rail-current>01</span><span>/</span><span data-rail-total>04</span></div>
-          <div class="rail-hint" data-rail-hint>两侧滑动 · 滚轮缩放</div>
-        </div>
-      </div>
-
-      <div class="zoom-hud" data-zoom-hud role="group" aria-label="场景缩放">
-        <button type="button" data-zoom="-1" aria-label="缩小场景">−</button>
-        <button type="button" class="zoom-value" data-zoom-reset aria-label="重置缩放" title="重置缩放">100%</button>
-        <button type="button" data-zoom="1" aria-label="放大场景">+</button>
-      </div>
-
-      <div class="gyro-hud" data-gyro-hud hidden>
-        <button type="button" class="gyro-btn" data-gyro-reset>复位</button>
-        <button type="button" class="gyro-btn" data-gyro-toggle>启用陀螺仪</button>
-        <span class="gyro-state" data-gyro-state>待启用</span>
-      </div>
-
-      <div class="drag-hint" data-drag-hint>卡片可拖动</div>
-      <div class="stage-toast" data-toast role="status" aria-live="polite"></div>
-    </main>
-  </div>
-
-  <dialog class="astra-dialog" data-dialog aria-labelledby="astra-dialog-title">
-    <form method="dialog" class="astra-dialog__close-form"><button type="submit" class="astra-dialog__close" aria-label="关闭">×</button></form>
-    <div data-dialog-body></div>
-  </dialog>
-
-  <script src="./demo.js"></script>
-</body>
+        var fixture = document.createElement('script')
+        fixture.src = base + '../canary/fixtures/zvp-fixtures.js'
+        fixture.onload = function () {
+          var app = document.createElement('script')
+          app.type = 'module'
+          app.src = base + 'assets/index-CtRPyebl.js'
+          document.head.appendChild(app)
+        }
+        document.head.appendChild(fixture)
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+  </body>
 </html>

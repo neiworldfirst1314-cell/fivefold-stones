@@ -1,0 +1,1 @@
+import{G as e,Z as t,at as n,rt as r,st as i,ut as a}from"./index-BbbbXcZU.js";var o=t({__name:`BubbleFeedback`,props:{as:{}},setup(t){return(o,s)=>(r(),e(i(t.as??`p`),{class:`glass-feedback`},{default:a(()=>[(r(),e(i(t.as===`div`?`div`:`span`),{class:`glass-feedback__body`},{default:a(()=>[n(o.$slots,`default`)]),_:3}))]),_:3}))}});export{o as t};

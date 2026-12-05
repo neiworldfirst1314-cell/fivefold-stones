@@ -40,14 +40,14 @@
 
 ## 可运行的 Demo
 
-想知道一张截图以外发生了什么，就打开 Demo 亲手试试。五个组件页都可以直接在浏览器中运行。
+想知道一张截图以外发生了什么，就打开 Demo 亲手试试。三个 ZVMS 主题使用原版前端，账号、活动和时长由浏览器内的样例数据提供。
 
 | Demo | 可以试什么 |
 | --- | --- |
 | [`components/campus-tcg/`](components/campus-tcg/) | 从大厅进入新手关或人机练习，也可以选阵容、抽卡和回看本地战绩 |
 | [`components/astra-alpha/`](components/astra-alpha/) | 操控星场和深度轨，用陀螺仪移动卡片，浏览活动和个人中心 |
 | [`components/canary/`](components/canary/) | 筛选义工活动、演示报名、查看时长与通知，切换深浅外观 |
-| [`components/canary-pro/`](components/canary-pro/) | 拉开玻璃抽屉，切换配色，筛选活动，在实验台调节霜面材质 |
+| [`components/canary-pro/`](components/canary-pro/) | 拉开原版玻璃抽屉，切换外观，浏览义工列表和通知 |
 | [`components/stairs/`](components/stairs/) | 收起侧栏再翻页，完成数学、词汇或默写练习，在月历和学习档案里回看进度 |
 
 | | |
@@ -107,11 +107,11 @@ fivefold-stones/
 ## 脱敏与边界
 
 - 截图中的测试账号信息全部替换为「同学 / 2026**** / 学生」；活动名、发起人、头像与管理员入口已隐藏或泛化。
-- 仓库只包含公开说明、脱敏截图和虚构的演示数据。
+- 仓库包含展厅、Skill、脱敏截图和静态前端演示。演示采用虚构资料。
 - Demo 中的编辑、报名等操作在当前浏览器内模拟，部分状态存在浏览器本地。
 - Canary / Canary Pro / Astra-Alpha 的截图来自公开测试站点；拾级与 Campus TCG 使用其公开预览或组件页截图。
 - 这不是应用源码镜像；需要完整应用请参考上方来源仓库。
 
 ## License
 
-代码 MIT。截图与设计语言来自原项目，版权归原作者；见 [`NOTICE.md`](NOTICE.md)。
+展厅代码与演示适配代码采用 MIT。原版 ZVMS 前端保留上游许可。截图和设计归原作者所有，详见 [`NOTICE.md`](NOTICE.md)。

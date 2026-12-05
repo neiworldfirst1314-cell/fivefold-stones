@@ -1,328 +1,61 @@
 <!doctype html>
-<html lang="zh-CN">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <link rel="icon" href="../../favicon.svg" />
-  <meta name="theme-color" content="#f3f6fa" />
-  <title>Canary Pro · ZVMS 液态玻璃工作台</title>
-  <link rel="stylesheet" href="./style.css" />
-</head>
-<body data-palette="dusk">
-  <div class="ambient" aria-hidden="true">
-    <span class="ambient__wash"></span>
-    <span class="ambient__blob ambient__blob--a"></span>
-    <span class="ambient__blob ambient__blob--b"></span>
-    <span class="ambient__blob ambient__blob--c"></span>
-    <span class="ambient__grain"></span>
-  </div>
+<!-- Bundled ZVMS frontend assets are MIT licensed (c) 2023 zvms; see ../canary/LICENSE. -->
+<html lang="zh-CN" data-zvp-theme="canary-pro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; child-src 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5eef4" />
+    <link rel="icon" href="data:," />
+    <title>首页 · ZVMS</title>
+    <base id="zvp-base" href="./" />
+    <script>
+      ;(function () {
+        var theme = document.documentElement.getAttribute('data-zvp-theme') || ''
+        var marker = '/components/' + theme + '/'
+        var path = window.location.pathname
+        var index = path.indexOf(marker)
+        var base
+        if (index >= 0) {
+          base = path.slice(0, index + marker.length)
+        } else {
+          base = path
+          if (/\/[^/]*\.[^/]*$/.test(base)) base = base.replace(/[^/]*$/, '')
+          if (!base.endsWith('/')) base += '/'
+        }
+        document.getElementById('zvp-base').href = base
+        window.__ZVMS_BASE_PATH__ = base
+        window.__ZVMS_PAGE_BASE__ = window.location.origin + base
 
-  <button class="handle" type="button" aria-label="打开导航菜单" aria-controls="drawer" aria-expanded="false" data-drawer-open>
-    <span class="handle__grip" aria-hidden="true"><i></i><i></i><i></i></span>
-    <span class="handle__sr">菜单</span>
-  </button>
-  <div class="scrim" data-drawer-close hidden></div>
+        // The old hand-built #lab material experiment no longer exists. Native
+        // appearance controls now live on the profile page, so keep old links
+        // working by routing them there instead of the app's 404 page.
+        if (window.location.hash === '#lab' || window.location.hash === '#/lab') {
+          window.history.replaceState(
+            null,
+            '',
+            window.location.pathname + window.location.search + '#/me'
+          )
+        }
 
-  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true" inert>
-    <div class="drawer__head">
-      <div><span class="drawer__brand">ZVMS <b>Pro</b></span><span class="drawer__sub">VOLUNTEER WORKSPACE</span></div>
-      <button class="drawer__close" type="button" aria-label="关闭导航" data-drawer-close>×</button>
-    </div>
-    <nav class="drawer__nav" aria-label="Pro 主导航">
-      <span class="drawer__indicator" data-drawer-indicator aria-hidden="true"></span>
-      <a href="#/" data-drawer-link="home"><span>01</span><b>首页</b><small>工作台</small></a>
-      <a href="#/volunteers" data-drawer-link="volunteers"><span>02</span><b>义工列表</b><small>记录与筛选</small></a>
-      <a href="#/me" data-drawer-link="me"><span>03</span><b>个人主页</b><small>资料与外观</small></a>
-      <a href="#/notifications" data-drawer-link="notifications"><span>04</span><b>通知</b><small>收件箱</small></a>
-      <a href="#/about" data-drawer-link="about"><span>05</span><b>关于</b><small>主题目录</small></a>
-      <a href="#lab" data-drawer-link="lab"><span>06</span><b>玻璃实验台</b><small>调整四层材质</small></a>
-    </nav>
-    <div class="drawer__divider"></div>
-    <div class="drawer__palette">
-      <span>Pro 配色</span>
-      <div role="group" aria-label="快速切换 Pro 配色">
-        <button type="button" data-palette-quick="dawn" aria-label="晨曦"></button>
-        <button type="button" data-palette-quick="day" aria-label="晴昼"></button>
-        <button type="button" data-palette-quick="dusk" aria-label="暮霞"></button>
-        <button type="button" data-palette-quick="night" aria-label="静夜"></button>
-      </div>
-    </div>
-    <div class="drawer__foot">
-      <span>ZVMS / CANARY PRO</span>
-      <span>STATIC DEMO · 2026</span>
-    </div>
-  </aside>
+        var style = document.createElement('link')
+        style.rel = 'stylesheet'
+        style.href = base + 'assets/index-CHijQhSj.css'
+        document.head.appendChild(style)
 
-  <main id="main" data-page-surface>
-    <!-- Home -->
-    <section class="view" data-view="home" aria-labelledby="home-title">
-      <section class="greeting glass-panel">
-        <div class="greeting__copy">
-          <p class="greeting__eyebrow">义工工作台</p>
-          <h1 class="greeting__title" id="home-title"><span data-greeting>下午好</span>，<span data-profile-name>同学</span>。</h1>
-        </div>
-        <div class="greeting__panel">
-          <div class="greeting__orb"><span data-clock>17:23</span></div>
-          <div class="greeting__info">
-            <p class="greeting__date" data-today-label>2026年12月4日 星期五</p>
-            <p class="greeting__now"><i></i>现在</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="identity-row">
-        <article class="identity-card glass-panel" aria-labelledby="identity-name">
-          <div class="identity-card__header">
-            <div class="identity-card__avatar" aria-hidden="true"><span data-avatar>同</span></div>
-            <div class="identity-card__info">
-              <h2 class="identity-card__name" id="identity-name" data-profile-name>同学</h2>
-              <p class="identity-card__number">学号 <span data-student-id>2026****</span></p>
-            </div>
-          </div>
-          <div class="identity-card__meta">
-            <p><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 15V5.5A1.5 1.5 0 0 1 5.5 4H10a1.5 1.5 0 0 1 1.5 1.5V15M11.5 8h2A1.5 1.5 0 0 1 15 9.5V15M2.5 15h13M6.5 7H9M6.5 10H9M6.5 13H9"/></svg><span data-class-name>高一（3）班</span></p>
-            <p><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="6" r="2.5"/><path d="M4 14c0-2.2 1.8-4 4-4h2c2.2 0 4 1.8 4 4"/></svg><span>学生</span></p>
-          </div>
-          <a class="glass-button identity-card__action" href="#/me">编辑资料</a>
-        </article>
-
-        <article class="total-hours glass-panel" aria-labelledby="total-title">
-          <p class="total-hours__label" id="total-title">累计记录</p>
-          <p class="total-hours__value"><span data-pro-total>0.0</span><small>h</small></p>
-          <div class="total-hours__breakdown" data-total-breakdown></div>
-        </article>
-      </section>
-
-      <section class="hours-panel glass-panel" aria-labelledby="hours-title">
-        <header class="hours-panel__header">
-          <h2 class="hours-panel__title" id="hours-title">义工时长</h2>
-          <div class="hours-panel__actions">
-            <a class="glass-button glass-button--compact" href="#/volunteers">查看记录</a>
-            <button class="glass-button glass-button--compact" type="button" data-hours-refresh>
-              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M14 8A6 6 0 1 1 12.2 3.8M14 2v4h-4"/></svg><span>刷新</span>
-            </button>
-          </div>
-        </header>
-        <p class="hours-panel__feedback" data-hours-feedback role="status" aria-live="polite"></p>
-        <div class="hours-grid" data-hours-grid></div>
-        <p class="hours-panel__note">超出标准的校外时长可折算为校内时长（每 2 小时折算 1 小时）；超出标准的校内时长可折算为校外时长（每 3 小时折算 1 小时）。</p>
-      </section>
-
-      <section class="work-lists" aria-labelledby="recent-title">
-        <article class="work-list glass-panel glass-panel--wide">
-          <header class="work-list__head">
-            <div><p class="mini-kicker">RECENT // RECORDS</p><h2 class="work-list__title" id="recent-title">最近记录</h2></div>
-            <a class="glass-button glass-button--compact" href="#/volunteers">全部记录</a>
-          </header>
-          <div class="recent-stack" data-recent-stack></div>
-        </article>
-        <article class="work-list glass-panel" aria-labelledby="demo-title">
-          <header class="work-list__head">
-            <div><p class="mini-kicker">DEMO // DATA</p><h2 class="work-list__title" id="demo-title">演示数据</h2></div>
-          </header>
-          <p class="work-list__copy">默认保持截图中的空白账号状态。载入示例后可查看完整时长、进度与记录。</p>
-          <div class="demo-buttons">
-            <button class="glass-button glass-button--compact" type="button" data-demo-data="sample">载入示例</button>
-            <button class="glass-button glass-button--compact" type="button" data-demo-data="empty">清空</button>
-            <span data-demo-state>空白账号</span>
-          </div>
-        </article>
-      </section>
-
-      <section class="lab-section" id="lab" aria-labelledby="lab-title">
-        <header class="section-head">
-          <p class="mini-kicker">MATERIAL // LAB</p>
-          <h2 id="lab-title">液态玻璃实验台</h2>
-          <p>把霜面拆成可调变量。拖动滑块，观察玻璃在彩色背景上的可读性。所有控制只改变 CSS 变量。</p>
-        </header>
-        <div class="glass-panel lab" data-lab>
-          <div class="lab__stage">
-            <div class="lab__scene" aria-hidden="true">
-              <span class="lab__orb lab__orb--a"></span><span class="lab__orb lab__orb--b"></span>
-              <span class="lab__word">BEHIND<br />THE GLASS</span><span class="lab__rule"></span>
-            </div>
-            <div class="lab__sample" data-glass-sample>
-              <span class="lab__tag">LIVE MATERIAL</span>
-              <h3>可读性先于透明度</h3>
-              <p>玻璃不是一层 blur。它是噪点、径向白光、多色渐变与三条 rim 的叠层。</p>
-              <div class="lab__readout"><span>blur <b data-out="blur">18</b>px</span><span>tint <b data-out="tint">62</b>%</span><span>grain <b data-out="grain">6</b>%</span></div>
-            </div>
-          </div>
-          <div class="lab__controls">
-            <label>背景模糊 <input type="range" min="0" max="24" value="18" data-tune="blur" /><output data-out="blur">18</output></label>
-            <label>霜面浓度 <input type="range" min="0" max="100" value="62" data-tune="tint" /><output data-out="tint">62</output></label>
-            <label>噪点强度 <input type="range" min="0" max="14" value="6" data-tune="grain" /><output data-out="grain">6</output></label>
-            <label>高光厚度 <input type="range" min="0" max="100" value="90" data-tune="rim" /><output data-out="rim">90</output></label>
-            <label class="lab__toggle"><input type="checkbox" data-tune="backdrop" /> 大面板启用 backdrop-filter</label>
-            <button class="glass-button glass-button--compact" type="button" data-lab-reset>复位</button>
-            <p class="lab__hint">低 tint 时正文仍保持可读；低于 42% 只建议放装饰字。</p>
-          </div>
-          <pre class="lab__code"><code>/* 自包含霜面：不把可读性交给 backdrop-filter */
---lab-bg:
-  var(--grain),
-  radial-gradient(120% 90% at 12% 0%, rgb(255 255 255 / .6), transparent 58%),
-  linear-gradient(135deg,
-    rgb(255 255 255 / .84), rgb(204 232 255 / .62) 32%,
-    rgb(224 222 255 / .54) 62%, rgb(255 240 228 / .6));</code></pre>
-        </div>
-      </section>
-
-      <footer class="foot">
-        <span>DEMO / CANARY PRO</span><span>玻璃、抽屉与配色 · 全部本地运行</span>
-        <a href="../../skills/canary-pro/SKILL.md">打开 Skill ↗</a>
-      </footer>
-    </section>
-
-    <!-- Volunteer list -->
-    <section class="view" data-view="volunteers" hidden aria-labelledby="volunteers-title">
-      <header class="page-head">
-        <p class="mini-kicker">VOLUNTEER // LIST</p>
-        <h1 id="volunteers-title">义工列表</h1>
-        <p class="page-lead">筛选、查看和报名演示活动。状态、地点与时长全部为虚构数据。</p>
-      </header>
-
-      <form class="filter-panel glass-panel" data-volunteer-filters role="search">
-        <label class="field field--search"><span>搜索</span><input type="search" name="q" placeholder="活动名称、地点或发起方" autocomplete="off" /></label>
-        <label class="field"><span>状态</span><select name="status"><option value="">全部</option><option value="effective">已记录</option><option value="pending">待确认</option><option value="open">可报名</option><option value="refused">未通过</option></select></label>
-        <label class="field"><span>类型</span><select name="type"><option value="">全部</option><option value="on-campus">校内</option><option value="off-campus">校外</option><option value="social-practice">社会实践</option></select></label>
-        <button class="glass-button glass-button--primary" type="submit">筛选</button>
-        <button class="glass-button" type="reset">重置</button>
-      </form>
-
-      <div class="list-summary"><span data-volunteer-count>0 条记录</span><span>每页 8 条 · 点击卡片查看详情</span></div>
-      <div class="record-grid" data-record-grid></div>
-      <div class="empty-state glass-panel" data-record-empty hidden>
-        <span class="empty-mark" aria-hidden="true">Ø</span>
-        <h2>没有匹配的记录</h2>
-        <p>清空筛选条件，或到首页载入示例数据。</p>
-        <button class="glass-button" type="button" data-reset-filters>清空筛选</button>
-      </div>
-      <div class="pager" data-volunteer-pager></div>
-    </section>
-
-    <!-- Detail -->
-    <section class="view" data-view="detail" hidden aria-labelledby="detail-title">
-      <a class="back-link" href="#/volunteers">← 返回义工列表</a>
-      <div data-detail-content></div>
-    </section>
-
-    <!-- Profile -->
-    <section class="view" data-view="me" hidden aria-labelledby="profile-title">
-      <header class="page-head">
-        <p class="mini-kicker">PROFILE // ACCOUNT</p>
-        <h1 id="profile-title">个人主页</h1>
-        <p class="page-lead">维护演示资料、Pro 配色与站点主题。所有设置保存在此浏览器，不连接账号系统。</p>
-      </header>
-
-      <div class="profile-layout">
-        <div class="profile-main">
-          <article class="identity-card glass-panel">
-            <div class="identity-card__header">
-              <div class="identity-card__avatar identity-card__avatar--lg" aria-hidden="true"><span data-avatar>同</span></div>
-              <div class="identity-card__info"><h2 class="identity-card__name" data-profile-name>同学</h2><p class="identity-card__number">学号 <span data-student-id>2026****</span></p></div>
-            </div>
-            <div class="identity-card__meta"><p>高一（3）班 · 学生</p><p>静态演示账号，未连接登录系统</p></div>
-          </article>
-
-          <form class="form-panel glass-panel" data-profile-form>
-            <div class="panel-heading"><p class="mini-kicker">PROFILE // EDIT</p><h2>资料与通知</h2></div>
-            <label class="field"><span>显示名称</span><input name="name" type="text" maxlength="16" value="同学" /></label>
-            <label class="field"><span>一句话简介 <small>最多 40 字</small></span><input name="bio" type="text" maxlength="40" value="正在收集每一次参与。" /></label>
-            <label class="switchline"><span><b>活动状态变更</b><small>报名通过或时长确认时提醒</small></span><input type="checkbox" name="notifyStatus" checked /></label>
-            <label class="switchline"><span><b>每周摘要</b><small>汇总本周新增时长</small></span><input type="checkbox" name="notifyDigest" /></label>
-            <p class="form-error" data-profile-error role="alert"></p>
-            <p class="form-saved" data-profile-saved role="status" aria-live="polite"></p>
-            <div class="form-actions"><button class="glass-button glass-button--primary" type="submit">保存资料</button><button class="glass-button" type="reset">恢复默认</button></div>
-          </form>
-        </div>
-
-        <aside class="profile-aside">
-          <section class="form-panel glass-panel" id="appearance" aria-labelledby="appearance-title">
-            <div class="panel-heading"><p class="mini-kicker">APPEARANCE // PALETTE</p><h2 id="appearance-title">Pro 配色</h2></div>
-            <p class="muted-copy">四套调色板只改背景、卡片与导航色调。点击立即切换，保存于本机。</p>
-            <div class="palette-options" data-palette-options>
-              <button type="button" data-palette="dawn"><i class="swatch swatch--dawn"></i><b>晨曦</b><small>蜜桃与雾蓝</small></button>
-              <button type="button" data-palette="day"><i class="swatch swatch--day"></i><b>晴昼</b><small>天蓝与浅绿</small></button>
-              <button type="button" data-palette="dusk"><i class="swatch swatch--dusk"></i><b>暮霞</b><small>暖杏与淡紫</small></button>
-              <button type="button" data-palette="night"><i class="swatch swatch--night"></i><b>静夜</b><small>月蓝与柔紫</small></button>
-            </div>
-            <label class="checkline"><input type="checkbox" data-palette-auto /><span>随本地时间自动切换（6–10 晨曦 / 10–17 晴昼 / 17–21 暮霞 / 夜间静夜）</span></label>
-          </section>
-
-          <section class="form-panel glass-panel" aria-labelledby="themes-title">
-            <div class="panel-heading"><p class="mini-kicker">SITE // THEMES</p><h2 id="themes-title">站点主题</h2></div>
-            <p class="muted-copy">主题切换在静态演示中通过跳转到对应展品页实现。</p>
-            <div class="site-themes">
-              <a href="../canary/"><span class="site-dot site-dot--canary"></span><b>Canary</b><small>经典 Phi 暗色 HUD</small><em>前往 →</em></a>
-              <a class="is-current" href="#/me" aria-current="page"><span class="site-dot site-dot--pro"></span><b>Canary Pro</b><small>液态玻璃工作台</small><em>当前</em></a>
-              <a href="../astra-alpha/"><span class="site-dot site-dot--astra"></span><b>Astra-Alpha</b><small>深空 3D 工作台</small><em>前往 →</em></a>
-            </div>
-          </section>
-
-          <section class="form-panel glass-panel" aria-labelledby="demo-panel-title">
-            <div class="panel-heading"><p class="mini-kicker">DEMO // DATA</p><h2 id="demo-panel-title">演示状态</h2></div>
-            <p class="muted-copy">默认全为零，匹配首页截图。载入示例后所有记录、时长与趋势会一起更新。</p>
-            <div class="demo-state"><span>当前</span><b data-demo-state>空白账号</b></div>
-            <div class="form-actions"><button class="glass-button glass-button--primary" type="button" data-demo-data="sample">载入示例</button><button class="glass-button" type="button" data-demo-data="empty">清空</button></div>
-          </section>
-        </aside>
-      </div>
-    </section>
-
-    <!-- Notifications -->
-    <section class="view" data-view="notifications" hidden aria-labelledby="notifications-title">
-      <header class="page-head">
-        <p class="mini-kicker">NOTICE // INBOX</p>
-        <h1 id="notifications-title">通知</h1>
-        <p class="page-lead">展开即标记为已读。已读状态保存在本机，不发送任何请求。</p>
-      </header>
-      <section class="notif-panel glass-panel" aria-labelledby="inbox-title">
-        <header class="panel-toolbar">
-          <div class="panel-heading"><p class="mini-kicker">INBOX // LIST</p><h2 id="inbox-title">收件箱</h2></div>
-          <div class="toolbar-actions">
-            <div class="segmented" data-notif-tabs role="tablist" aria-label="通知筛选"><button class="is-active" type="button" data-notif-filter="all" role="tab" aria-selected="true">全部</button><button type="button" data-notif-filter="unread" role="tab" aria-selected="false">未读</button></div>
-            <button class="glass-button glass-button--compact" type="button" data-notif-readall>全部已读</button>
-          </div>
-        </header>
-        <ul class="notif-list" data-notif-list></ul>
-        <div class="empty-state empty-state--inline" data-notif-empty hidden><span class="empty-mark" aria-hidden="true">✓</span><h2>没有未读通知</h2><p>已读通知仍保留在「全部」中。</p></div>
-      </section>
-    </section>
-
-    <!-- About -->
-    <section class="view" data-view="about" hidden aria-labelledby="about-title">
-      <header class="page-head">
-        <p class="mini-kicker">ABOUT // THEME</p>
-        <h1 id="about-title">关于 Canary Pro</h1>
-        <p class="page-lead">一个明亮、安静的工作台：大字号、低密度、自包含霜面与左缘抽屉。</p>
-      </header>
-      <div class="about-grid">
-        <article class="glass-panel about-card">
-          <p class="mini-kicker">MATERIAL</p><h2>四层玻璃，而不是一层模糊</h2>
-          <p>Pro 的玻璃由噪点、径向白光、135° 多色渐变与三向 rim 组成。按钮和链接不使用 backdrop-filter，避免低端平板的合成层丢失。</p>
-          <a class="glass-button glass-button--compact" href="#lab">打开玻璃实验台</a>
-        </article>
-        <article class="glass-panel about-card">
-          <p class="mini-kicker">NAVIGATION</p><h2>左缘把手拖出抽屉</h2>
-          <p>44px 玻璃把手固定在左缘。点击或向右拖动超过抽屉宽度的 28% 即可打开；Esc、遮罩和关闭按钮都能收起，焦点会回到把手。</p>
-          <button class="glass-button glass-button--compact" type="button" data-drawer-open>打开导航</button>
-        </article>
-        <article class="glass-panel about-card">
-          <p class="mini-kicker">BOUNDARY</p><h2>脱敏静态演示</h2>
-          <p>本页不包含真实姓名、学号、头像、角色、活动或任何账号凭据；不发送网络请求，也不复刻登录、鉴权或管理端。</p>
-          <a class="glass-button glass-button--compact" href="../../">返回暖窝展厅</a>
-        </article>
-      </div>
-      <footer class="foot"><span>DEMO / CANARY PRO</span><span>从 zvp5 · v5-canary-pro 提炼</span><a href="../../skills/canary-pro/SKILL.md">打开 Skill ↗</a></footer>
-    </section>
-  </main>
-
-  <dialog class="pro-dialog" data-modal aria-labelledby="modal-title">
-    <form method="dialog" class="pro-dialog__close-form"><button type="submit" class="pro-dialog__close" aria-label="关闭">×</button></form>
-    <div data-modal-body></div>
-  </dialog>
-  <div class="toast" data-toast role="status" aria-live="polite"></div>
-
-  <script src="./demo.js"></script>
-</body>
+        var fixture = document.createElement('script')
+        fixture.src = base + '../canary/fixtures/zvp-fixtures.js'
+        fixture.onload = function () {
+          var app = document.createElement('script')
+          app.type = 'module'
+          app.src = base + 'assets/index-BbbbXcZU.js'
+          document.head.appendChild(app)
+        }
+        document.head.appendChild(fixture)
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+  </body>
 </html>

@@ -63,7 +63,7 @@ Pro 的玻璃不是“透明 + 模糊”，而是四层材质：噪点、径向�
 
 ## 液态玻璃配方（实验台）
 
-Pro 最重要的实现不是 `backdrop-filter`，而是可调的 **四层自包含霜面**。完整可拖拽实验台在 `components/canary-pro/#lab`，调 `blur / tint / grain / rim` 四个变量实时看可读性。
+Pro 使用 **四层自包含霜面**。可以用下方配方搭一份独立实验台，调 `blur / tint / grain / rim` 四个变量比较可读性。展厅的 `components/canary-pro/` 提供原版界面的玻璃与外观设置。
 
 ```css
 .glass-lab {

@@ -1,0 +1,1 @@
+import{et as e}from"./index-DSkGLCoi.js";function t(e){return e.includes(`admin`)||e.includes(`department`)}async function n(n){let r=e();return r.isLogin?(t(r.position)||await r.refreshUser().catch(()=>void 0),t(r.position)?!0:(await n.replace(`/not-found`),!1)):(await n.replace(`/user/login`),!1)}export{n as t};
