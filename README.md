@@ -44,7 +44,7 @@
 
 | Demo | 可以试什么 |
 | --- | --- |
-| [`components/campus-tcg/`](components/campus-tcg/) | 从大厅选阵容、抽卡，再到模拟房间掷骰对局，回看本地战绩 |
+| [`components/campus-tcg/`](components/campus-tcg/) | 从大厅进入新手关或人机练习，也可以选阵容、抽卡和回看本地战绩 |
 | [`components/astra-alpha/`](components/astra-alpha/) | 操控星场和深度轨，用陀螺仪移动卡片，浏览活动和个人中心 |
 | [`components/canary/`](components/canary/) | 筛选义工活动、演示报名、查看时长与通知，切换深浅外观 |
 | [`components/canary-pro/`](components/canary-pro/) | 拉开玻璃抽屉，切换配色，筛选活动，在实验台调节霜面材质 |
@@ -99,7 +99,7 @@ fivefold-stones/
 | 界面 | 来源 |
 | --- | --- |
 | Canary / Canary Pro / Astra-Alpha | `xiaobo2010/zvp5` |
-| 拾级 The Stairs | `xiaobo2010/hs-study` |
+| 拾级 The Stairs | `xiaobo2010/hs-study` · [原站（需登录）](https://study.xiaobocloud.fun/) |
 | Campus TCG | `neiworldfirst1314-cell/swormless-chickles` |
 
 三份设计拆解在 [`docs/`](docs/)：`zvp-design.md`、`stairs-design.md`、`campus-design.md`。
