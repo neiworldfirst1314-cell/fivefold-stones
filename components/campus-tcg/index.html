@@ -16,10 +16,10 @@
     <nav aria-label="主导航" id="main-nav">
       <a class="active" href="#landing" data-page="landing" aria-current="page">介绍</a>
       <a href="#lobby" data-page="lobby">大厅</a>
-      <a href="#gacha" data-page="gacha">抽卡</a>
-      <a href="#lineup" data-page="lineup">阵容</a>
       <a href="#match" data-page="match">匹配</a>
       <a href="#chat" data-page="chat">聊天</a>
+      <a href="#lineup" data-page="lineup">阵容</a>
+      <a href="#gacha" data-page="gacha">抽卡</a>
       <a href="#profile" data-page="profile">资料</a>
     </nav>
     <span class="coins" aria-label="金币" id="coin-display">1250</span>
@@ -37,14 +37,14 @@
       </div>
 
       <div class="landing-inner">
-        <span class="kicker">TACTICAL CARD DUEL <span>/</span> COMPONENT 05</span>
+        <span class="kicker">TACTICAL CARD DUEL</span>
         <h1 class="landing-title" aria-label="校园卡牌对战">
           <span class="word" style="--i:0">校园</span><span class="word" style="--i:1">卡牌</span><span class="word accent" style="--i:2">对战</span>
         </h1>
         <p class="landing-sub">语数英物化生技体，八门学科的对决。<br />收集角色，打出连携，赢下对局。</p>
         <div class="landing-cta">
           <a class="primary" href="#lobby">进入大厅</a>
-          <button class="button" type="button" data-replay-words>重播入场</button>
+          <a class="button" href="#rules">查看玩法</a>
         </div>
         <ul class="landing-runes" aria-label="八门学科">
           <li class="subject-chi" style="--i:0">语文</li>
@@ -61,7 +61,7 @@
       <span class="scroll-cue" aria-hidden="true">SCROLL</span>
     </section>
 
-    <section class="landing-strip">
+    <section class="landing-strip" id="rules" aria-label="玩法介绍">
       <article class="feature"><span class="f-num">01 / DICE</span><h3>学科骰与反应</h3><p>每回合八枚学科骰，可整体重掷一次。用学科命中附着触发反应，改变整局走向。</p></article>
       <article class="feature"><span class="f-num">02 / SQUAD</span><h3>三英连携</h3><p>三人阵容，普攻、战技、爆发三段成长。能量与召唤物叠加，找准爆发时机。</p></article>
       <article class="feature"><span class="f-num">03 / DUEL</span><h3>决斗茶桌</h3><p>在模拟房间里体验匹配与结算，也可以进练习场亲手掷骰、出牌。</p></article>
@@ -71,7 +71,7 @@
       <header class="section-head">
         <span class="sec-no">02</span>
         <div><h2>演示台</h2><p>骰子、翻牌、命中反馈。每个动作至少给"字 + 抖 + 光"三级反馈。</p></div>
-        <span class="sec-code">FX / 03</span>
+        <button class="button button--small" type="button" data-replay-words>重播入场</button>
       </header>
 
       <div class="demo-grid">
@@ -157,7 +157,6 @@
               <span>出战阵容</span>
               <span class="squad-chips" id="squad-display"></span>
             </p>
-            <p class="demo-notice">本地模拟大厅 · 不连接服务器，数据仅保存在本机浏览器</p>
           </div>
           <div class="hall-cta">
             <a class="slot-button" href="#match">
@@ -169,28 +168,32 @@
 
         <div class="hall-body">
           <nav class="hall-rail" aria-label="大厅功能">
+            <a class="rail-tab rail-tab-new" style="--i:0" href="#tutorial">
+              <span class="rt-idx">新</span>
+              <span class="rt-text"><b>新手关</b><i>跟着提示学会出牌与结算</i></span>
+            </a>
             <a class="rail-tab" style="--i:0" href="#match">
               <span class="rt-idx">壹</span>
               <span class="rt-text"><b>匹配对战</b><i>创建或加入模拟房间</i></span>
             </a>
-            <a class="rail-tab rail-tab-new" style="--i:1" href="#practice">
-              <span class="rt-idx">新</span>
-              <span class="rt-text"><b>练习模式</b><i>熟悉骰子、出牌与结算流程</i></span>
+            <a class="rail-tab" style="--i:1" href="#practice">
+              <span class="rt-idx">貳</span>
+              <span class="rt-text"><b>人机测试</b><i>与本地对手练习，不计入天梯</i></span>
             </a>
             <a class="rail-tab" style="--i:2" href="#chat">
-              <span class="rt-idx">貳</span>
+              <span class="rt-idx">參</span>
               <span class="rt-text"><b>大厅聊天</b><i>体验本地聊天与示例回复</i></span>
             </a>
             <a class="rail-tab" style="--i:3" href="#gacha">
-              <span class="rt-idx">參</span>
+              <span class="rt-idx">肆</span>
               <span class="rt-text"><b>角色抽卡</b><i>招募新角色，含保底机制</i></span>
             </a>
             <a class="rail-tab" style="--i:4" href="#lineup">
-              <span class="rt-idx">肆</span>
+              <span class="rt-idx">伍</span>
               <span class="rt-text"><b>出战阵容</b><i>编成三人卡组，随时调整</i></span>
             </a>
             <a class="rail-tab" style="--i:5" href="#profile">
-              <span class="rt-idx">伍</span>
+              <span class="rt-idx">陸</span>
               <span class="rt-text"><b>个人资料</b><i>战绩、金币与历史对局</i></span>
             </a>
           </nav>
@@ -203,6 +206,7 @@
             <p class="show-kicker">出战阵容 / SQUAD</p>
             <div class="show-squad" id="show-squad"></div>
             <p class="show-note" id="show-note">三英连携，找准爆发时机一举制胜。</p>
+            <p class="show-local">本地演示 · 阵容与记录保存在当前浏览器</p>
           </aside>
         </div>
       </div>
@@ -422,6 +426,15 @@
     <!-- Practice Page -->
     <section class="page practice-page" id="page-practice" data-page="practice" hidden>
       <div class="panel game-panel">
+        <aside class="tutorial-steps" id="tutorial-steps" aria-labelledby="tutorial-title" hidden>
+          <h1 id="tutorial-title">新手关</h1>
+          <ol>
+            <li>查看手中的学科骰，每回合可以重掷一次。</li>
+            <li>点击「普攻」花费骰子，也可以手动选骰后再出招。</li>
+            <li>点击「结束回合」，等对手行动后继续。</li>
+          </ol>
+          <a href="#practice">收起提示，继续人机练习</a>
+        </aside>
         <div id="practice-banner" class="turn-banner" role="status" aria-live="polite">
           <strong id="practice-turn">你的回合</strong>
           <span id="practice-phase" class="phase">掷骰阶段</span>

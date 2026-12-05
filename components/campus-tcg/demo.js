@@ -36,7 +36,7 @@
   const CHARACTER_BY_ID = new Map(CHARACTERS.map((character) => [character.id, character]));
 
   const PAGE_IDS = ['landing', 'lobby', 'gacha', 'lineup', 'match', 'chat', 'profile', 'practice'];
-  const LANDING_SECTIONS = ['demo-components', 'dice', 'card', 'hit', 'about'];
+  const LANDING_SECTIONS = ['rules', 'demo-components', 'dice', 'card', 'hit', 'about'];
   const RESULT_LABELS = { win: '胜利', loss: '失败', draw: '平局' };
   const FAKE_USERS = ['清风', '明月', '流星', '云影', '晨曦', '星河'];
   const DEMO_ROOMS = [
@@ -321,6 +321,8 @@
 
     if (!hash || hash === 'landing') {
       page = 'landing';
+    } else if (hash === 'tutorial') {
+      page = 'practice';
     } else if (PAGE_IDS.includes(hash)) {
       page = hash;
     } else if (hash === 'demo') {
@@ -343,6 +345,7 @@
       }
     }
 
+    setHidden(byId('tutorial-steps'), hash !== 'tutorial');
     showPage(page, anchor);
   }
 
@@ -429,7 +432,11 @@
   function initLanding() {
     const replayBtn = document.querySelector('[data-replay-words]');
     if (replayBtn) {
-      replayBtn.addEventListener('click', replayWords);
+      replayBtn.addEventListener('click', () => {
+        if (window.location.hash !== '#landing') window.location.hash = 'landing';
+        replayWords();
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      });
     }
   }
 
