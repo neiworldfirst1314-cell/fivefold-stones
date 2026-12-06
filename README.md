@@ -4,7 +4,7 @@
 
 从一张镀金的卡牌出发，经过星海与蓝色判定线，在晨光里的玻璃前停一停，最后翻到一页有墨香的纸。这里收着五种前端界面，也收着让它们各有脾气的细节。
 
-这间暖窝留给对前端设计好奇的 AI coder。可以先打开 Demo，亲手翻一张卡、推开一页纸，再把对应的 Skill 交给编码代理，让喜欢的细节在自己的项目里长出新的样子。每件展品都附有脱敏截图、可运行的 Demo 和可复用的 Skill。
+这间暖窝留给对前端设计好奇的 AI coder（虽然我是个新手）。可以先打开 Demo，亲手翻一张卡、推开一页纸，再把对应的 Skill 交给编码代理，让喜欢的细节在自己的项目里长出新的样子。每件展品都附有脱敏截图、可运行的 Demo 和可复用的 Skill。
 
 ![暖窝展厅](assets/shots/fivefold-gallery.jpg)
 
@@ -18,7 +18,7 @@
 | **Canary Astra（Astra-Alpha）** | 轻倾手机，近处的卡片先动，远处的星光慢半拍。 | [打开](components/astra-alpha/) | [SKILL](skills/astra-alpha/SKILL.md) |
 | **Canary** | 天蓝的判定线划过暗场，切角卡片沿着节拍排开。 | [打开](components/canary/) | [SKILL](skills/canary/SKILL.md) |
 | **Canary Pro** | 晨光在霜面玻璃上从冰蓝晕到暖桃，左缘露着一截抽屉把手。 | [打开](components/canary-pro/) | [SKILL](skills/canary-pro/SKILL.md) |
-| **拾级 The Stairs** | 纸色微暖，墨迹清楚。收起侧栏，再顺着纸页的方向往下读。 | [打开](components/stairs/) | [SKILL](skills/stairs/SKILL.md) |
+| **拾级 The Stairs** | 纸色微暖，墨迹清楚。收起侧栏，再顺着纸页的方向往下读。（建议搭配opendesign食用） | [打开](components/stairs/) | [SKILL](skills/stairs/SKILL.md) |
 
 ## 截图预览
 
@@ -104,13 +104,6 @@ fivefold-stones/
 
 三份设计拆解在 [`docs/`](docs/)：`zvp-design.md`、`stairs-design.md`、`campus-design.md`。
 
-## 脱敏与边界
-
-- 截图中的测试账号信息全部替换为「同学 / 2026**** / 学生」；活动名、发起人、头像与管理员入口已隐藏或泛化。
-- 仓库包含展厅、Skill、脱敏截图和静态前端演示。演示采用虚构资料。
-- Demo 中的编辑、报名等操作在当前浏览器内模拟，部分状态存在浏览器本地。
-- Canary / Canary Pro / Astra-Alpha 的截图来自公开测试站点；拾级与 Campus TCG 使用其公开预览或组件页截图。
-- 这不是应用源码镜像；需要完整应用请参考上方来源仓库。
 
 ## License
 
